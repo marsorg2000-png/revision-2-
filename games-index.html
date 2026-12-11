@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Revision Games | East Leake Academy</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        history: {
+                            bg: '#F5F2EB',
+                            card: '#FAF7F2',
+                            border: '#D8CEBC',
+                            brown: '#5A4532',
+                            darkbrown: '#2B201A',
+                            green: '#2E6F40',
+                            greenHover: '#255A33',
+                            red: '#B83A2B',
+                            sand: '#EFE9DF',
+                            sandDark: '#E2D6C3',
+                            muted: '#5C4D44',
+                            subtle: '#7A6658',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F5F2EB] text-[#2B201A] min-h-screen flex flex-col font-sans selection:bg-[#2E6F40] selection:text-white antialiased">
+
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#FAF7F2]/90 border-b border-[#D8CEBC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2E6F40] to-[#255A33] flex items-center justify-center text-white shadow-md shadow-[#2E6F40]/20 hover:scale-105 transition-transform" title="Back to Hub">
+                    <i class="fa-solid fa-arrow-left font-bold text-base"></i>
+                </a>
+                <a href="index.html" class="group">
+                    <span class="text-lg sm:text-xl font-bold tracking-tight text-[#2B201A] group-hover:text-[#2E6F40] transition-colors">
+                        East Leake <span class="text-[#2E6F40]">Academy</span>
+                    </span>
+                    <span class="hidden sm:inline-block text-[11px] uppercase tracking-wider font-semibold ml-2 px-2.5 py-0.5 bg-[#E2D6C3] text-[#5A4532] rounded-full border border-[#D8CEBC]">
+                        History GCSE
+                    </span>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-[#5A4532]">
+                <a href="index.html" class="hover:text-[#2E6F40] transition-colors">Home</a>
+                <a href="#featured" class="hover:text-[#2E6F40] transition-colors">Featured Games</a>
+                <a href="#arcades" class="hover:text-[#2E6F40] transition-colors">Quick Challenges</a>
+                <a href="#leaderboard" class="hover:text-[#2E6F40] transition-colors">Daily Challenge</a>
+            </nav>
+
+            <div>
+                <a href="index.html" class="px-4 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE9DF] text-[#2B201A] font-semibold text-sm transition-all border border-[#D8CEBC] hover:border-[#2E6F40] flex items-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-house text-[#2E6F40] text-xs"></i>
+                    <span>Back to Hub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-[#F5F2EB] via-[#EFE9DF] to-[#E8E1D5] border-b border-[#D8CEBC]">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#8C6D53_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E2D6C3] border border-[#CFC0A9] text-[#5A4532] text-xs font-semibold uppercase tracking-wider mb-6 shadow-sm">
+                <i class="fa-solid fa-gamepad text-[#B83A2B]"></i> Interactive Revision Arcade
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#2B201A] mb-6 leading-tight">
+                History <span class="bg-gradient-to-r from-[#2E6F40] to-[#B83A2B] bg-clip-text text-transparent">Revision Games</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-[#5C4D44] max-w-2xl mx-auto leading-relaxed font-normal">
+                Test your historical knowledge, beat the clock on key dates, and master exam terminology through interactive challenges and simulations.
+            </p>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-grow w-full space-y-20">
+
+        <!-- SECTION 1: Featured Interactive Simulations (2 Cards) -->
+        <section id="featured">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#5A4532] block mb-1">Deep-Dive Scenarios</span>
+                    <h2 class="text-3xl font-bold tracking-tight text-[#2B201A]">Featured Strategy &amp; Crisis Games</h2>
+                </div>
+                <p class="text-[#5C4D44] text-sm mt-2 md:mt-0 max-w-md">Step into the shoes of world leaders or race against time in full-length interactive historical scenarios.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Game 1 -->
+                <div class="group bg-[#FAF7F2] rounded-2xl border border-[#D8CEBC] hover:border-[#2E6F40]/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-[#EFE9DF] border border-[#D8CEBC] flex items-center justify-center text-[#2E6F40] font-bold text-lg shadow-inner">
+                                <i class="fa-solid fa-chess-knight"></i>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#EFE9DF] text-[#2E6F40] border border-[#D8CEBC]">
+                                Decision Simulator
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#7A6658] block mb-1">Cold War Crisis</span>
+                        <h3 class="text-xl font-bold text-[#2B201A] mb-3 group-hover:text-[#2E6F40] transition-colors">Thirteen Days: Cuban Missile Crisis</h3>
+                        <p class="text-[#5C4D44] text-sm leading-relaxed mb-6">
+                            Navigate the tense diplomatic stand-off of October 1962. Weigh military advice against diplomatic backchannels to prevent nuclear escalation.
+                        </p>
+                    </div>
+                    <a href="game-cuban-missile.html" class="w-full py-2.5 px-4 rounded-xl bg-[#EFE9DF] hover:bg-[#2E6F40] hover:text-white text-[#2B201A] font-semibold text-sm transition-all duration-200 border border-[#D8CEBC] hover:border-[#2E6F40] flex items-center justify-between group/btn">
+                        <span>Play Simulation</span>
+                        <i class="fa-solid fa-play text-xs transform group-hover/btn:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Game 2 -->
+                <div class="group bg-[#FAF7F2] rounded-2xl border border-[#D8CEBC] hover:border-[#B83A2B]/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-[#EFE9DF] border border-[#D8CEBC] flex items-center justify-center text-[#B83A2B] font-bold text-lg shadow-inner">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#EFE9DF] text-[#B83A2B] border border-[#D8CEBC]">
+                                Timed Gauntlet
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#7A6658] block mb-1">All GCSE Topics</span>
+                        <h3 class="text-xl font-bold text-[#2B201A] mb-3 group-hover:text-[#B83A2B] transition-colors">Chronology Sprint</h3>
+                        <p class="text-[#5C4D44] text-sm leading-relaxed mb-6">
+                            Drag, drop, and lock major treaties, battles, and turning points into exact chronological order before the timer runs out.
+                        </p>
+                    </div>
+                    <a href="game-chronology-sprint.html" class="w-full py-2.5 px-4 rounded-xl bg-[#EFE9DF] hover:bg-[#B83A2B] hover:text-white text-[#2B201A] font-semibold text-sm transition-all duration-200 border border-[#D8CEBC] hover:border-[#B83A2B] flex items-center justify-between group/btn">
+                        <span>Start Sprint</span>
+                        <i class="fa-solid fa-play text-xs transform group-hover/btn:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Quick Mini-Games (5 Cards) -->
+        <section id="arcades">
+            <div class="mb-10">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#5A4532] block mb-1">5-Minute Recall Drills</span>
+                <h2 class="text-3xl font-bold tracking-tight text-[#2B201A]">Quick-Fire Revision Mini-Games</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                <!-- Mini-Game 1: Key Term Match -->
+                <div class="bg-[#FAF7F2] hover:bg-[#F8F4EC] rounded-2xl border border-[#D8CEBC] hover:border-[#2E6F40]/60 p-5 transition-all flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-[#EFE9DF] flex items-center justify-center text-[#2E6F40] mb-4">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#2B201A] mb-2">Term Match-Up</h3>
+                        <p class="text-[#5C4D44] text-xs leading-relaxed mb-4">Pair key historical vocabulary with accurate definitions to clear the board in record time.</p>
+                    </div>
+                    <a href="game-term-match.html" class="text-[#2E6F40] hover:text-[#255A33] font-semibold text-xs flex items-center gap-1.5 transition-colors">
+                        <span>Play Game</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Mini-Game 2: Who Said It? -->
+                <div class="bg-[#FAF7F2] hover:bg-[#F8F4EC] rounded-2xl border border-[#D8CEBC] hover:border-[#5A4532]/60 p-5 transition-all flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-[#EFE9DF] flex items-center justify-center text-[#5A4532] mb-4">
+                            <i class="fa-solid fa-quote-left"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#2B201A] mb-2">Who Said It?</h3>
+                        <p class="text-[#5C4D44] text-xs leading-relaxed mb-4">Identify the leader, speech, and year behind famous primary source quotes and speeches.</p>
+                    </div>
+                    <a href="game-who-said-it.html" class="text-[#2E6F40] hover:text-[#255A33] font-semibold text-xs flex items-center gap-1.5 transition-colors">
+                        <span>Play Game</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Mini-Game 3: Fact or Myth -->
+                <div class="bg-[#FAF7F2] hover:bg-[#F8F4EC] rounded-2xl border border-[#D8CEBC] hover:border-[#B83A2B]/60 p-5 transition-all flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-[#EFE9DF] flex items-center justify-center text-[#B83A2B] mb-4">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#2B201A] mb-2">Fact or Myth?</h3>
+                        <p class="text-[#5C4D44] text-xs leading-relaxed mb-4">Spot common exam traps and separate historical facts from widespread misconceptions.</p>
+                    </div>
+                    <a href="game-fact-myth.html" class="text-[#2E6F40] hover:text-[#255A33] font-semibold text-xs flex items-center gap-1.5 transition-colors">
+                        <span>Play Game</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Mini-Game 4: Source Detective -->
+                <div class="bg-[#FAF7F2] hover:bg-[#F8F4EC] rounded-2xl border border-[#D8CEBC] hover:border-[#2E6F40]/60 p-5 transition-all flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-[#EFE9DF] flex items-center justify-center text-[#2E6F40] mb-4">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#2B201A] mb-2">Source Detective</h3>
+                        <p class="text-[#5C4D44] text-xs leading-relaxed mb-4">Examine political cartoons and propaganda posters to uncover hidden provenance clues.</p>
+                    </div>
+                    <a href="game-source-detective.html" class="text-[#2E6F40] hover:text-[#255A33] font-semibold text-xs flex items-center gap-1.5 transition-colors">
+                        <span>Play Game</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Mini-Game 5: Exam Blitz -->
+                <div class="bg-[#FAF7F2] hover:bg-[#F8F4EC] rounded-2xl border border-[#D8CEBC] hover:border-[#B83A2B]/60 p-5 transition-all flex flex-col justify-between shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-[#EFE9DF] flex items-center justify-center text-[#B83A2B] mb-4">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#2B201A] mb-2">60-Second Blitz</h3>
+                        <p class="text-[#5C4D44] text-xs leading-relaxed mb-4">Rapid-fire multiple-choice questions to build your streak and test raw knowledge recall.</p>
+                    </div>
+                    <a href="game-60s-blitz.html" class="text-[#2E6F40] hover:text-[#255A33] font-semibold text-xs flex items-center gap-1.5 transition-colors">
+                        <span>Play Game</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Daily Challenge Banner -->
+        <section id="leaderboard" class="bg-[#FAF7F2] border border-[#D8CEBC] rounded-2xl p-8 lg:p-10 shadow-sm">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E2D6C3] text-[#5A4532] text-xs font-semibold uppercase tracking-wider mb-4 border border-[#D8CEBC]">
+                        <i class="fa-solid fa-trophy text-[#2E6F40]"></i> Daily Gauntlet
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#2B201A] mb-3">The Daily History Challenge</h2>
+                    <p class="text-[#5C4D44] text-sm leading-relaxed mb-6">
+                        Take on 10 mixed questions spanning all GCSE depth and breadth studies. Build a daily revision streak and sharpen your recall before exam day.
+                    </p>
+                    <div class="flex flex-wrap gap-3 text-xs font-medium text-[#5A4532]">
+                        <span class="px-3 py-1.5 rounded-lg bg-[#EFE9DF] border border-[#D8CEBC]">10 Mixed Questions</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-[#EFE9DF] border border-[#D8CEBC]">Instant Feedback</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-[#EFE9DF] border border-[#D8CEBC]">Streak Tracker</span>
+                    </div>
+                </div>
+                <div>
+                    <a href="game-daily-challenge.html" class="px-6 py-3.5 rounded-xl bg-[#2E6F40] hover:bg-[#255A33] text-white font-bold transition-all shadow-md shadow-[#2E6F40]/20 inline-flex items-center gap-2 text-sm sm:text-base">
+                        <span>Play Today's Challenge</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#FAF7F2] border-t border-[#D8CEBC] py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-[#2E6F40] text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="text-base font-semibold text-[#2B201A]">East Leake Academy History Department</span>
+            </div>
+            <p class="text-[#7A6658] text-sm text-center md:text-left">
+                Interactive History Revision Arcade. Built for GCSE exam success.
+            </p>
+            <div>
+                <a href="index.html" class="text-sm text-[#2E6F40] hover:text-[#255A33] hover:underline flex items-center gap-1.5 font-medium transition-colors">
+                    <i class="fa-solid fa-arrow-left text-xs"></i> Return to Main Hub
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
