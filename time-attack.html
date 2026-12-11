@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Attack & Streak Challenge | GCSE Revision</title>
+    <!-- Tailwind CSS for responsive layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Warm Heritage GCSE History Palette */
+        :root {
+            --bg-parchment: #F5F2EB;
+            --surface-card: #FAF7F2;
+            --surface-secondary: #EFE9DD;
+            --border-warm: #D8CEBC;
+            --ink-primary: #2B201A;
+            --ink-secondary: #5A4532;
+            --heritage-green: #2E6F40;
+            --heritage-green-dark: #235631;
+            --heritage-green-tint: #E6F0E8;
+            --heritage-red: #B83A2B;
+            --heritage-red-tint: #F8E8E6;
+            --heritage-gold: #B5852A;
+            --heritage-gold-tint: #F7EFE0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F2EB;
+            color: #2B201A;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Tactile Heritage Buttons */
+        .btn-tactile {
+            transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 3px 0 rgba(43, 32, 26, 0.2);
+            position: relative;
+            top: 0;
+        }
+        .btn-tactile:hover:not(:disabled) {
+            transform: translateY(-1.5px);
+            box-shadow: 0 5px 0 rgba(43, 32, 26, 0.2);
+        }
+        .btn-tactile:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(43, 32, 26, 0.2);
+        }
+        .btn-tactile:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Feedback Animations */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        .animate-shake {
+            animation: shake 0.38s ease-in-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.96); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes streakGlow {
+            0%, 100% { box-shadow: 0 0 8px rgba(181, 133, 42, 0.25); }
+            50% { box-shadow: 0 0 16px rgba(181, 133, 42, 0.55); }
+        }
+        .streak-active {
+            animation: streakGlow 1.5s infinite;
+        }
+
+        /* Custom Warm Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F2EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8CEBC;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5A4532;
+        }
+
+        /* Confetti Overlay Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-[#F5F2EB] text-[#2B201A]">
+
+    <!-- Confetti Celebration Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Header Bar -->
+    <header class="w-full bg-[#F5F2EB]/95 backdrop-blur-md border-b border-[#D8CEBC] sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <!-- Branding -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="game.showSetup()">
+                <div class="w-10 h-10 rounded-xl bg-[#2E6F40] flex items-center justify-center shadow-sm text-[#FAF7F2]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#2B201A] leading-tight">
+                        Time Attack
+                    </h1>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5A4532]">
+                        GCSE History Streak Challenge
+                    </p>
+                </div>
+            </div>
+
+            <!-- Header Controls & Site Navigation -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <a href="https://marsorg2000-png.github.io/revision-2-/" class="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE9DD] text-[#2B201A] text-xs sm:text-sm font-bold border border-[#D8CEBC] flex items-center gap-1.5 transition shadow-sm">
+                    <svg class="w-4 h-4 text-[#2E6F40]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span class="hidden sm:inline">Revision Hub</span>
+                </a>
+
+                <button id="btn-change-topic" onclick="game.showSetup()" class="hidden px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE9DD] text-[#2B201A] text-xs sm:text-sm font-bold border border-[#D8CEBC] flex items-center gap-1.5 transition shadow-sm">
+                    <svg class="w-4 h-4 text-[#B83A2B]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
+                    </svg>
+                    <span>Change Topic</span>
+                </button>
+
+                <button id="btn-sound" onclick="sound.toggle()" aria-label="Toggle Sound Effects" class="px-3 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE9DD] text-[#2E6F40] border border-[#D8CEBC] transition flex items-center gap-1.5 shadow-sm" title="Toggle Sound Effects">
+                    <svg id="icon-sound-on" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <svg id="icon-sound-off" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-[#5A4532]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                    <span id="sound-label" class="text-xs font-extrabold text-[#2B201A]">SFX ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner (No alert() used) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#FAF7F2] border border-[#D8CEBC] border-l-4 border-l-[#B83A2B] text-[#2B201A] px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 max-w-sm">
+            <span class="text-[#B83A2B] font-black text-base">!</span>
+            <p id="toast-message" class="text-xs sm:text-sm font-semibold"></p>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 flex flex-col justify-center">
+
+        <!-- =========================================================
+             VIEW 1: TOPIC & ROUND CONFIGURATION
+             ========================================================= -->
+        <section id="view-setup" class="animate-pop space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#E6F0E8] border border-[#2E6F40]/30 text-[#2E6F40] text-xs font-extrabold uppercase tracking-wider">
+                    Rapid Recall Sprint
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-[#2B201A] tracking-tight">
+                    Configure Your Time Attack Round
+                </h2>
+                <p class="text-sm sm:text-base text-[#5A4532]">
+                    Beat the clock, chain correct answers for up to <strong class="text-[#2B201A]">4x points</strong>, and earn <strong class="text-[#2E6F40]">+3s bonus time</strong> every 3-streak.
+                </p>
+            </div>
+
+            <!-- Deck Selector Card -->
+            <div class="bg-[#FAF7F2] border border-[#D8CEBC] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8CEBC] pb-4">
+                    <h3 class="text-base sm:text-lg font-extrabold text-[#2B201A] flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-[#2E6F40] text-[#FAF7F2] text-xs font-black flex items-center justify-center">1</span>
+                        Choose Revision Topic
+                    </h3>
+
+                    <!-- Collapsible Custom Deck Toggle -->
+                    <button id="btn-toggle-custom" onclick="game.toggleCustomPanel()" class="px-3.5 py-1.5 rounded-xl bg-[#EFE9DD] hover:bg-[#D8CEBC]/70 border border-[#D8CEBC] text-xs font-bold text-[#2B201A] transition flex items-center gap-1.5">
+                        <span>+ Custom Deck Paste</span>
+                    </button>
+                </div>
+
+                <!-- Preset Decks Grid -->
+                <div id="preset-decks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Collapsible Custom Deck Paste Panel -->
+                <div id="custom-deck-panel" class="hidden bg-[#F5F2EB] border border-[#D8CEBC] rounded-xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="custom-deck-textarea" class="text-xs font-bold text-[#2B201A]">
+                            Paste Term : Definition pairs (minimum 4 pairs, one per line):
+                        </label>
+                        <div class="flex items-center gap-3">
+                            <button onclick="game.loadSampleCustom()" class="text-xs font-bold text-[#2E6F40] hover:underline">
+                                Load Example
+                            </button>
+                            <button onclick="game.useCustomDeck()" class="px-3 py-1 rounded-lg bg-[#2E6F40] text-[#FAF7F2] text-xs font-bold">
+                                Activate Custom Deck
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="custom-deck-textarea" rows="5" placeholder="Treaty of Versailles : Peace treaty signed 28 June 1919 imposing harsh terms on Germany&#10;Article 48 : Clause allowing the Weimar President to rule by emergency decree&#10;Hyperinflation : Rapid collapse in currency value in Germany during 1923&#10;Enabling Act : March 1933 law allowing Hitler to pass laws without the Reichstag" class="w-full bg-[#FAF7F2] border border-[#D8CEBC] focus:border-[#2E6F40] rounded-xl p-3 text-xs sm:text-sm text-[#2B201A] placeholder-[#5A4532]/50 focus:outline-none font-mono"></textarea>
+                    <div class="flex items-center justify-between text-xs text-[#5A4532]">
+                        <span id="custom-deck-status" class="font-semibold">0 valid pairs detected</span>
+                        <span>Supports <code class="bg-[#EFE9DD] px-1 rounded font-bold">:</code> or <code class="bg-[#EFE9DD] px-1 rounded font-bold">-</code> separators</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Round Settings & Launch Card -->
+            <div class="bg-[#FAF7F2] border border-[#D8CEBC] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+                <h3 class="text-base sm:text-lg font-extrabold text-[#2B201A] flex items-center gap-2 border-b border-[#D8CEBC] pb-4">
+                    <span class="w-6 h-6 rounded-lg bg-[#B5852A] text-[#FAF7F2] text-xs font-black flex items-center justify-center">2</span>
+                    Sprint Length & Timer
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Sub-topic Filter -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="select-subtopic" class="block text-xs font-extrabold uppercase tracking-wider text-[#5A4532]">
+                                Sub-Topic Focus
+                            </label>
+                            <button type="button" onclick="game.pickRandomSubtopic()" class="px-2 py-0.5 rounded-lg bg-[#F7EFE0] hover:bg-[#B5852A] border border-[#B5852A]/40 text-[#B5852A] hover:text-[#FAF7F2] text-[11px] font-extrabold transition flex items-center gap-1" title="Pick a random sub-topic">
+                                <span>🎲 Random Topic</span>
+                            </button>
+                        </div>
+                        <select id="select-subtopic" onchange="game.onSubtopicChange()" class="w-full bg-[#F5F2EB] border border-[#D8CEBC] focus:border-[#2E6F40] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#2B201A] focus:outline-none">
+                            <option value="ALL">All Topics (Random Mix)</option>
+                        </select>
+                    </div>
+
+                    <!-- Card Count / Sprint Size -->
+                    <div class="space-y-1.5">
+                        <label for="select-sprint-size" class="block text-xs font-extrabold uppercase tracking-wider text-[#5A4532]">
+                            Round Length
+                        </label>
+                        <select id="select-sprint-size" class="w-full bg-[#F5F2EB] border border-[#D8CEBC] focus:border-[#2E6F40] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#2B201A] focus:outline-none">
+                            <option value="10">10 Questions (Warm-Up)</option>
+                            <option value="15">15 Questions (Short Sprint)</option>
+                            <option value="25" selected>25 Questions (Standard)</option>
+                            <option value="50">50 Questions (Deep Dive)</option>
+                            <option value="ALL">Full Deck / Sub-Topic</option>
+                        </select>
+                    </div>
+
+                    <!-- Starting Timer -->
+                    <div class="space-y-1.5">
+                        <label for="select-timer" class="block text-xs font-extrabold uppercase tracking-wider text-[#5A4532]">
+                            Clock Mode
+                        </label>
+                        <select id="select-timer" class="w-full bg-[#F5F2EB] border border-[#D8CEBC] focus:border-[#2E6F40] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#2B201A] focus:outline-none">
+                            <option value="60" selected>60 Seconds (Blitz)</option>
+                            <option value="90">90 Seconds (Standard)</option>
+                            <option value="120">120 Seconds (Extended)</option>
+                            <option value="0">Zen Mode (Untimed)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Launch Button -->
+                <div class="pt-2">
+                    <button onclick="game.startRound()" class="btn-tactile w-full py-4 px-6 rounded-2xl bg-[#2E6F40] hover:bg-[#235631] text-[#FAF7F2] font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5">
+                        <span>Start Time Attack</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: TIME ATTACK GAMEPLAY SCREEN
+             ========================================================= -->
+        <section id="view-play" class="hidden max-w-3xl mx-auto w-full space-y-4 sm:space-y-5">
+            <!-- Top HUD Strip -->
+            <div class="bg-[#FAF7F2] border border-[#D8CEBC] rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <!-- Question Progress & Streak -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="px-3 py-1.5 rounded-xl bg-[#EFE9DD] border border-[#D8CEBC] text-xs font-bold text-[#5A4532]">
+                            Q <strong id="hud-q-current" class="text-[#2B201A] text-sm">1</strong> / <strong id="hud-q-total" class="text-[#2B201A]">25</strong>
+                        </div>
+
+                        <div id="hud-streak-pill" class="px-3 py-1.5 rounded-xl bg-[#EFE9DD] border border-[#D8CEBC] flex items-center gap-1.5 transition-all">
+                            <span class="text-sm">🔥</span>
+                            <span class="text-xs font-bold text-[#5A4532]">Streak <strong id="hud-streak" class="text-[#2B201A]">0</strong></span>
+                            <span id="hud-multiplier" class="ml-1 px-1.5 py-0.5 rounded bg-[#F7EFE0] border border-[#B5852A]/40 text-[#B5852A] text-[11px] font-black">
+                                1x
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Countdown Clock -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A4532] hidden sm:inline">Clock</span>
+                        <div id="hud-timer-badge" class="px-3.5 py-1.5 rounded-xl bg-[#E6F0E8] border border-[#2E6F40]/40 text-[#2E6F40] font-black text-lg sm:text-xl tabular-nums transition-colors">
+                            60s
+                        </div>
+                    </div>
+
+                    <!-- Live Score -->
+                    <div class="text-right">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A4532] block">Score</span>
+                        <span id="hud-score" class="font-black text-xl sm:text-2xl text-[#2E6F40] tabular-nums">0</span>
+                    </div>
+                </div>
+
+                <!-- Live Countdown Bar (Shifts Green -> Gold -> Brick Red) -->
+                <div class="w-full h-2.5 bg-[#EFE9DD] border border-[#D8CEBC] rounded-full overflow-hidden">
+                    <div id="hud-time-bar" class="h-full bg-[#2E6F40] transition-all duration-300" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- Question & Multiple-Choice Card -->
+            <div id="question-card" class="bg-[#FAF7F2] border border-[#D8CEBC] rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="card-subtopic-tag" class="px-3 py-1 rounded-full bg-[#EFE9DD] border border-[#D8CEBC] text-[#5A4532] text-xs font-bold">
+                        Germany 1890–1945
+                    </span>
+                    <span id="card-feedback-banner" class="text-xs font-black uppercase tracking-wider opacity-0 transition-opacity">
+                        +100 PTS
+                    </span>
+                </div>
+
+                <h2 id="card-question-text" class="text-xl sm:text-2xl md:text-[26px] font-extrabold text-[#2B201A] leading-snug">
+                    Loading question...
+                </h2>
+
+                <!-- 4 Answer Buttons -->
+                <div id="card-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                    <!-- Injected via JS -->
+                </div>
+
+                <div class="pt-1 flex items-center justify-between text-[11px] text-[#5A4532] font-medium border-t border-[#D8CEBC]/70">
+                    <span>Tip: Press keys <kbd class="px-1.5 py-0.5 rounded bg-[#EFE9DD] border border-[#D8CEBC] font-bold text-[#2B201A]">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-[#EFE9DD] border border-[#D8CEBC] font-bold text-[#2B201A]">4</kbd> on a keyboard for rapid answers</span>
+                    <span>+3s every 3 streak</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: END-OF-ROUND SUMMARY & REVIEW
+             ========================================================= -->
+        <section id="view-summary" class="hidden max-w-3xl mx-auto w-full animate-pop space-y-6">
+            <div class="bg-[#FAF7F2] border border-[#D8CEBC] rounded-3xl p-6 sm:p-8 text-center shadow-sm space-y-6">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-[#F7EFE0] border-2 border-[#B5852A]/40 flex items-center justify-center text-3xl shadow-sm">
+                    🏆
+                </div>
+
+                <div class="space-y-1">
+                    <h2 id="sum-headline" class="text-2xl sm:text-4xl font-black text-[#2B201A]">Time Up!</h2>
+                    <p id="sum-subtitle" class="text-sm sm:text-base text-[#5A4532]">
+                        Here is your round breakdown and missed questions to revise.
+                    </p>
+                </div>
+
+                <!-- 4-Stat Summary Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
+                    <div class="bg-[#F5F2EB] border border-[#D8CEBC] rounded-2xl p-3.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A4532] block">Final Score</span>
+                        <span id="sum-score" class="font-black text-2xl text-[#2E6F40] tabular-nums">0</span>
+                    </div>
+                    <div class="bg-[#F5F2EB] border border-[#D8CEBC] rounded-2xl p-3.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A4532] block">Accuracy</span>
+                        <span id="sum-accuracy" class="font-black text-2xl text-[#2B201A] tabular-nums">100%</span>
+                    </div>
+                    <div class="bg-[#F5F2EB] border border-[#D8CEBC] rounded-2xl p-3.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A4532] block">Best Streak</span>
+                        <span id="sum-streak" class="font-black text-2xl text-[#B5852A] tabular-nums">0</span>
+                    </div>
+                    <div class="bg-[#F5F2EB] border border-[#D8CEBC] rounded-2xl p-3.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A4532] block">Answered</span>
+                        <span id="sum-answered" class="font-black text-2xl text-[#2B201A] tabular-nums">0</span>
+                    </div>
+                </div>
+
+                <!-- Replay / Change Topic Actions -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <button onclick="game.startRound()" class="btn-tactile px-6 py-3.5 rounded-xl bg-[#2E6F40] hover:bg-[#235631] text-[#FAF7F2] font-extrabold text-sm sm:text-base">
+                        Play Again
+                    </button>
+                    <button onclick="game.showSetup()" class="btn-tactile px-6 py-3.5 rounded-xl bg-[#EFE9DD] hover:bg-[#D8CEBC]/70 border border-[#D8CEBC] text-[#2B201A] font-extrabold text-sm sm:text-base">
+                        Change Topic / Settings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Review Missed Questions Card -->
+            <div class="bg-[#FAF7F2] border border-[#D8CEBC] rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-[#D8CEBC] pb-3">
+                    <h3 class="text-base sm:text-lg font-extrabold text-[#2B201A]">
+                        Review Missed Questions
+                    </h3>
+                    <span id="sum-missed-badge" class="px-2.5 py-1 rounded-lg bg-[#F8E8E6] border border-[#B83A2B]/30 text-[#B83A2B] text-xs font-extrabold">
+                        0 missed
+                    </span>
+                </div>
+
+                <div id="sum-missed-list" class="space-y-3">
+                    <!-- Missed items populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-3.5 text-center text-xs text-[#5A4532] border-t border-[#D8CEBC] bg-[#F5F2EB]">
+        GCSE History Revision • Time Attack & Streak Challenge
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT ENGINE & CURRICULUM DATA
+         ========================================================= -->
+    <script>
+        /**
+         * 3. AQA GCSE HISTORY DECKS (Full 200-Card Decks for Germany, Conflict & Health + Elizabeth)
+         */
+        const REVISION_DECKS = [
+            {
+                id: 'germany',
+                title: 'Germany 1890–1945',
+                subtitle: 'Democracy & Dictatorship',
+                badge: '200 Cards',
+                badgeClass: 'bg-[#B83A2B] text-[#FAF7F2]',
+                items: [
+                    // 1. Kaiser Wilhelm II & WWI (1-50)
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'When did Kaiser Wilhelm II become Emperor of Germany?', a: '1888, following the brief reign of his father Frederick III' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Who was the experienced Chancellor dismissed by Kaiser Wilhelm II in 1890?', a: 'Otto von Bismarck, who had previously avoided alienating Britain or Russia' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was "Weltpolitik"?', a: 'Wilhelm II’s aggressive foreign policy aimed at making Germany a global superpower with an overseas empire' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Why did Wilhelm II pursue Weltpolitik after 1890?', a: 'To gain colonies ("a place in the sun"), boost national prestige, and distract domestic socialists with imperial pride' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Anglo-German Naval Race?', a: 'The competitive building of modern battleships (especially Dreadnoughts) between Britain and Germany from c.1898–1912' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Who was the German Admiral who championed the expansion of the Imperial Navy?', a: 'Admiral Alfred von Tirpitz, State Secretary of the Naval Office' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What were the German Naval Laws (1898, 1900, 1906, 1908, 1912)?', a: 'Laws passed by the Reichstag to fund a large battleship fleet capable of challenging the Royal Navy' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did Britain respond to the launch of HMS Dreadnought in 1906?', a: 'Britain built even more Dreadnoughts rapidly and maintained its lead margin, turning an old rival into a firm enemy' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Why did Weltpolitik backfire diplomatically on Germany?', a: 'It pushed Britain, France, and Russia closer together into the Triple Entente, encircling Germany' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What happened during the First Moroccan Crisis (1905–1906)?', a: 'Wilhelm II visited Tangier to challenge French influence in Morocco; at the Algeciras Conference (1906) Germany was isolated' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What happened during the Second Moroccan / Agadir Crisis (1911)?', a: 'Germany sent the gunboat Panther to Agadir; Britain backed France firmly and Germany gained only minor territory in French Congo' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the role of the Kaiser under the 1871 German Constitution?', a: 'He controlled foreign policy, commanded the armed forces, appointed/dismissed the Chancellor, and could dissolve the Reichstag' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Reichstag?', a: 'The lower house of the German parliament, elected by adult males over 25, which could approve or reject budgets and laws' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Bundesrat?', a: 'The upper house of the German parliament representing the 25 German states, dominated by Prussia and able to veto legislation' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Who was the Chancellor and how was he accountable before 1918?', a: 'The chief minister appointed by the Kaiser; he answered to the Kaiser rather than a majority vote in the Reichstag' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Why did rapid industrialisation create political tension before 1914?', a: 'Fast-growing industrial cities expanded the working class and strengthened the Social Democratic Party (SPD)' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the SPD (Social Democratic Party)?', a: 'A socialist party demanding better workers’ rights and parliamentary democracy; largest party in the Reichstag by 1912' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did the Kaiser handle rising socialist support?', a: 'He used Weltpolitik to rally nationalist pride, passed some welfare measures, and often clashed with or bypassed the Reichstag' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was "Sammlungspolitik"?', a: 'A policy uniting conservative landowners (Junkers) and industrialists around nationalism and tariffs to resist socialism' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Zabern Affair (1913)?', a: 'German army officers in Alsace-Lorraine arrested civilians unlawfully; the army was backed over civil law, showing military power' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Schlieffen Plan?', a: 'Germany’s war plan to defeat France quickly via neutral Belgium before turning to fight Russia in the east' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Why did Germany’s invasion of Belgium in August 1914 bring Britain into WWI?', a: 'Britain had guaranteed Belgian neutrality under the 1839 Treaty of London and opposed German dominance of Channel ports' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was "Burgfrieden" (political truce) in August 1914?', a: 'A temporary agreement among German political parties, including the SPD, to set aside internal disputes to support the war effort' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Why was Germany’s pre-1914 economy strong?', a: 'Rich coal and iron reserves, modern railways, strong chemical and electrical industries, and high technical training' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did militarism influence pre-WWI German society?', a: 'Army officers held high social status, duelling and military values were admired, and war was often glorified by elites' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the "Turnip Winter" of 1916–1917?', a: 'A severe food shortage caused by the Allied naval blockade and bad weather, forcing Germans to eat turnips meant for livestock' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did the British naval blockade affect civilians in Germany?', a: 'It cut off food and raw material imports, causing malnutrition, rationing, black markets, and hundreds of thousands of deaths' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did Germany finance World War I?', a: 'Mostly by borrowing and printing money rather than raising heavy taxes, causing wartime inflation and massive national debt' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Who were Hindenburg and Ludendorff by 1916–1918?', a: 'Top German generals who effectively ran a military dictatorship, sidelining civilian politicians and the Kaiser' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What happened in the Kiel Mutiny (late October / early November 1918)?', a: 'Sailors refused orders to launch a final suicidal battle against the Royal Navy, sparking mutinies and workers’ councils' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the German Revolution of November 1918?', a: 'Widespread strikes, mutinies, and protests that toppled German monarchs and forced the creation of a republic' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'When did Kaiser Wilhelm II abdicate and flee to the Netherlands?', a: '9 November 1918' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Who proclaimed the German Republic on 9 November 1918?', a: 'Philipp Scheidemann (of the SPD), followed shortly by Karl Liebknecht proclaiming a socialist republic' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'When was the WWI Armistice signed?', a: '11 November 1918' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Why did Ludendorff push for civilian politicians to take power in autumn 1918?', a: 'Realising defeat was near, generals wanted democratic politicians to seek peace and take blame for surrender rather than the army' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Approximately how many German soldiers died in World War I?', a: 'Around 2 million soldiers killed, plus over 4 million wounded' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did WWI affect women’s roles in Germany?', a: 'Many women worked in munitions factories, transport, and offices, gaining wider employment experience and winning the vote in 1919' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the "Stab in the Back" myth ("Dolchstosslegende")?', a: 'The false claim by nationalists that Germany did not lose militarily, but was betrayed at home by socialists, communists, and Jews' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Who were the "November Criminals"?', a: 'A derogatory label used by right-wing nationalists for the Weimar politicians who signed the Armistice and Treaty of Versailles' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Treaty of Brest-Litovsk (March 1918)?', a: 'A harsh treaty imposed by Germany on Bolshevik Russia taking huge land, population, and resources' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did the Spring Offensive of 1918 end for Germany?', a: 'Initial advances stalled, supplies ran low, exhaustion set in, and Allied counter-offensives pushed German forces back' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Why was war exhaustion high among German soldiers by autumn 1918?', a: 'Years of attrition, heavy casualties, poor rations, Spanish flu, and news of hardship back home broke morale' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Auxiliary Service Law (1916)?', a: 'A wartime law requiring all able-bodied German men aged 17–60 to work in essential war industries' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did the 1918 Spanish Flu pandemic impact Germany?', a: 'It killed hundreds of thousands of weakened civilians and frontline troops during the final months of the war' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What were Workers’ and Soldiers’ Councils (Räte) in November 1918?', a: 'Revolutionary committees set up in cities like Kiel, Munich, and Berlin to take local power as imperial authority collapsed' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Ebert-Groener Pact (November 1918)?', a: 'A secret agreement where General Groener promised army backing for Ebert’s government in return for suppressing left-wing revolution' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'What was the Stinnes-Legien Agreement (November 1918)?', a: 'A deal between industrialists and trade unions introducing an 8-hour working day and collective bargaining to prevent revolution' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Why did the German Navy stay largely in port after the Battle of Jutland (1916)?', a: 'Although Germany sank more British ships, the Royal Navy maintained its blockade and kept the German High Seas Fleet bottled up' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'How did wartime propaganda affect German expectations in 1918?', a: 'Strict censorship hid defeats until autumn 1918, making sudden surrender seem like a shock betrayal to ordinary citizens' },
+                    { topic: 'Kaiser Wilhelm II & WWI', q: 'Who were the Junkers in Imperial Germany?', a: 'Wealthy, conservative Prussian landowners who dominated the officer corps, civil service, and upper house' },
+
+                    // 2. Weimar Republic 1919–1929 (51-118)
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why was the new republic’s constitution drawn up in Weimar rather than Berlin?', a: 'Berlin was unstable due to street fighting and protests, so delegates met in the calmer town of Weimar in February 1919' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who became the first elected President of the Weimar Republic in 1919?', a: 'Friedrich Ebert (leader of the SPD)' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What voting system did the Weimar Reichstag use?', a: 'Proportional representation, where parties won seats matching their share of the national vote' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why was proportional representation a weakness in the Weimar system?', a: 'It allowed many small parties to enter the Reichstag, making clear majorities rare and producing frequent coalition governments' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What did Article 48 of the Weimar Constitution allow?', a: 'The President could rule by emergency decree without Reichstag approval and suspend civil rights during crises' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How was Article 48 a double-edged sword?', a: 'It helped stabilise crises early on, but later allowed presidents and chancellors to bypass democracy' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What democratic rights did the Weimar Constitution grant?', a: 'Universal suffrage for men and women aged 20+, freedom of speech, freedom of religion, and equality before the law' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the relationship between the President and Chancellor in Weimar Germany?', a: 'The President was elected every 7 years, commanded the armed forces, used Article 48, and appointed/dismissed the Chancellor' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did the 18 German states (Länder) retain power under Weimar?', a: 'Germany remained a federal republic with state parliaments handling local matters like policing and education' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'When was the Treaty of Versailles signed?', a: '28 June 1919' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was Article 231 of the Treaty of Versailles?', a: 'The "War Guilt Clause", forcing Germany to accept sole blame for starting World War I' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why was Article 231 so resented in Germany?', a: 'Germans felt other nations shared blame and saw it as a moral slur used to justify reparations and territory loss' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What sum of reparations was set for Germany in 1921?', a: '£6.6 billion (132 billion gold marks), paid mainly in money and goods over decades' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How much territory did Germany lose under the Treaty of Versailles?', a: 'Around 13% of its European land and roughly 10% of its population (around 6.5–7 million people)' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Which European territories were lost or separated from Germany at Versailles?', a: 'Alsace-Lorraine to France, West Prussia/Posen to Poland (Polish Corridor), Eupen-Malmedy to Belgium, and Danzig made a free city' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What happened to Germany’s overseas colonies?', a: 'All overseas colonies in Africa and the Pacific were taken away and run as League of Nations mandates by Allied powers' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What military limits were placed on Germany by the Treaty of Versailles?', a: 'Army capped at 100,000 men, no conscription, no tanks, no military air force, and navy limited to 6 battleships and no submarines' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the Rhineland demilitarisation clause?', a: 'Germany could keep no troops or fortifications within 50 km east of the Rhine, leaving its western border exposed' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was "Anschluss" and what did Versailles say about it?', a: 'Union between Germany and Austria, which was strictly forbidden by the Treaty of Versailles' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why did Germans call the Treaty of Versailles a "Diktat"?', a: 'Because Germany was not allowed to negotiate at the peace conference and had to accept the terms or face invasion' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did the Saar coalfield get treated under Versailles?', a: 'Placed under League of Nations control for 15 years with coal profits going to France, followed by a plebiscite' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why did the Treaty of Versailles weaken the Weimar government’s authority?', a: 'Germans blamed the democratic politicians who signed it, fueling political extremism from both left and right' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did the military cuts affect German pride and security?', a: 'A proud military tradition was humiliated, officers lost status, and many felt defenceless against neighbours' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who led the Spartacist Uprising in January 1919?', a: 'Rosa Luxemburg and Karl Liebknecht (leaders of the German Communist Party, KPD)' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What were the Spartacists trying to achieve in Berlin in January 1919?', a: 'A communist revolution modelled on Lenin’s Bolshevik Revolution in Russia, replacing parliamentary rule with workers’ councils' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who were the Freikorps?', a: 'Right-wing paramilitary units made up largely of demobilised, anti-communist soldiers and nationalists' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did Ebert crush the Spartacist Uprising?', a: 'He relied on the Freikorps to put down the revolt violently, and Luxemburg and Liebknecht were murdered in custody' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did using the Freikorps affect the Weimar government’s standing with the left?', a: 'It caused a bitter rift between the SPD and Communists (KPD), preventing left-wing unity against fascism later' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the Kapp Putsch (March 1920)?', a: 'A right-wing armed coup led by Wolfgang Kapp and Freikorps units to overthrow the Weimar government' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How was the Kapp Putsch defeated?', a: 'By a Berlin general strike called by the government and trade unions that shut down transport, power, and services' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why did the Reichswehr refuse to fire on the Freikorps during the Kapp Putsch?', a: 'General Hans von Seeckt declared "Reichswehr does not fire on Reichswehr", showing the army’s loyalty to Weimar was weak' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Approximately how many political assassinations occurred between 1919 and 1922?', a: 'Nearly 400 (mostly left-wing or moderate figures killed by right-wing extremists, while right-wingers got lenient sentences)' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who was Matthias Erzberger and what happened to him in 1921?', a: 'A moderate politician who signed the Armistice; he was assassinated by right-wing extremists' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who was Walther Rathenau and what happened to him in 1922?', a: 'The Jewish Foreign Minister; he was assassinated by right-wing nationalists (Organisation Consul)' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why did French and Belgian troops invade the Ruhr in January 1923?', a: 'Because Germany fell behind on reparations deliveries, and France wanted to seize coal and industrial goods directly' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why was the Ruhr vital to Germany’s economy?', a: 'It contained a huge share of Germany’s coal, iron, steel factories, and railways' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was "passive resistance" in the Ruhr in 1923?', a: 'German workers went on strike and refused to cooperate with French and Belgian occupiers, backed by government wages' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did the Ruhr occupation and passive resistance trigger hyperinflation in 1923?', a: 'Germany lost industrial output while paying striking workers, so the government printed vast amounts of paper money' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What is hyperinflation?', a: 'Extremely rapid, out-of-control price inflation where money loses its value almost daily' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did hyperinflation affect people with savings or fixed pensions?', a: 'Life savings, pensions, and bank deposits became virtually worthless overnight' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who suffered particularly badly from hyperinflation?', a: 'The middle class (Mittelstand), pensioners, and savers—many of whom later resented Weimar and turned toward extremists' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Did anyone gain temporarily during hyperinflation?', a: 'People with large debts or mortgages could pay them off cheaply, and property/business owners with physical assets fared better' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did workers experience hyperinflation day to day?', a: 'Wages were paid daily or twice a day, and workers rushed to spend money immediately before prices jumped again' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who was Gustav Stresemann and what role did he play from 1923 to 1929?', a: 'Chancellor briefly in 1923 and Foreign Minister (1923–1929), leading economic stabilisation and foreign policy recovery' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What unpopular decision did Stresemann make in September 1923 to stop hyperinflation?', a: 'He called off passive resistance in the Ruhr, angering nationalists but starting stabilisation' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the Rentenmark (November 1923)?', a: 'A temporary new currency backed by land and industrial assets to replace the collapsed mark and end hyperinflation' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What replaced the Rentenmark in 1924?', a: 'The permanent Reichsmark, keeping currency stability' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the Dawes Plan (1924)?', a: 'An agreement reorganising reparations payments and providing large US loans (800 million gold marks) to boost German industry' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why was the Dawes Plan risky for Germany’s long-term economy?', a: 'German recovery became heavily dependent on American loans that could be recalled quickly if the US economy hit trouble' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the Young Plan (1929)?', a: 'A plan reducing total reparations by around 20% and stretching payments over 59 years until 1988, alongside Rhineland evacuation' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did nationalists like Hitler react to the Young Plan?', a: 'They campaigned fiercely against it, arguing paying reparations until 1988 enslaved future generations to foreign powers' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What were the Locarno Treaties (1925)?', a: 'Agreements where Germany accepted its western borders with France and Belgium while leaving eastern borders open to negotiation' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why was Locarno a major diplomatic milestone?', a: 'It improved relations with France and Britain, reduced fears of war in Western Europe, and paved the way for League entry' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'When did Germany join the League of Nations?', a: '1926, gaining a permanent seat on the League Council as a sign of restored international respect' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the Kellogg-Briand Pact (1928)?', a: 'An international agreement signed by Germany and over 60 nations renouncing war as an instrument of national policy' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the "Golden Twenties" in Weimar culture?', a: 'A period of creative explosion in Berlin and major cities across cabaret, theatre, literature, architecture, and cinema' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who was Marlene Dietrich?', a: 'A famous Weimar film star and cabaret singer known internationally for roles such as The Blue Angel (1930)' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the Bauhaus movement?', a: 'An influential modern design, architecture, and art school (founded by Walter Gropius) favouring clean, functional styles' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who were George Grosz and Otto Dix?', a: 'Artists whose sharp, satirical paintings exposed war horrors, corruption, and social inequality in Weimar Germany' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who was Erich Maria Remarque?', a: 'Author of the anti-war novel "All Quiet on the Western Front" (1929), depicting the grim reality of trench warfare' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did cultural freedom in Weimar Germany divide society?', a: 'Liberals and youth welcomed modern freedom, while conservatives and Nazis condemned it as "degenerate" and un-German' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did women’s lives change during the Weimar Republic?', a: 'Women gained the vote, entered more jobs, and some adopted the "New Woman" fashion (short hair, shorter skirts, independence)' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'How did living standards and welfare improve in the mid-1920s?', a: 'Real wages rose for many workers, new housing was built, and unemployment insurance (1927) helped protect workers' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why was Weimar stability still fragile beneath the surface in 1924–1929?', a: 'Coalitions still collapsed often, farmers faced falling prices, extremists waited for crises, and US loans underpinned recovery' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Who was elected President after Friedrich Ebert died in 1925?', a: 'Paul von Hindenburg, a famous WWI field marshal and conservative monarchist' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'Why was Hindenburg’s election as President significant?', a: 'A prominent conservative who disliked democracy now held top executive power, though he initially swore to uphold the constitution' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'When did Gustav Stresemann die?', a: 'October 1929—just weeks before the Wall Street Crash' },
+                    { topic: 'Weimar Republic 1919–1929', q: 'What was the Red Rising in the Ruhr (March 1920)?', a: 'A left-wing workers’ uprising following the Kapp Putsch that was brutally suppressed by the Reichswehr and Freikorps' },
+
+                    // 3. Rise of the Nazis 1929–1934 (119-162)
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What was the Munich (Beer Hall) Putsch of November 1923?', a: 'An attempted armed takeover in Bavaria led by Adolf Hitler and the Nazis, starting at a Munich beer hall' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Who was General Erich Ludendorff’s role in the Munich Putsch?', a: 'A famous WWI general who marched alongside Hitler to give the coup prestige and attract nationalists and army backing' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Why did the Munich Putsch fail?', a: 'Bavarian leaders (Kahr, Seisser, Lossow) withdrew support, police fired on the march killing 16 Nazis, and Hitler was arrested' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What happened to Hitler after the Munich Putsch?', a: 'He used his treason trial as a propaganda platform, received a lenient 5-year sentence (serving ~9 months), and wrote Mein Kampf' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What lesson did Hitler draw from the failure of the Munich Putsch?', a: 'That seizing power by force failed against the state, so the Nazis needed to win power legally through elections and propaganda' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did Hitler rebuild the NSDAP between 1924 and 1928?', a: 'He refounded the party in 1925, expanded regional branches (Gaue), built the SA, and focused on party organisation' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What share of the Reichstag vote did the Nazis win in the May 1928 election?', a: 'Only 2.6% (12 seats), showing Weimar seemed stable before the Depression hit' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What happened on Wall Street in October 1929?', a: 'The US stock market crashed, triggering the Great Depression across the USA and much of the world' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did the Wall Street Crash quickly hit Germany?', a: 'American banks called in loans and stopped new lending, causing German businesses to collapse and unemployment to soar' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How high did German unemployment rise by early 1932–1933?', a: 'To around 6 million unemployed (over one in three insured workers)' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Why did the "Grand Coalition" government collapse in March 1930?', a: 'Parties disagreed over how to handle rising unemployment benefits and taxes during the economic slump' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Who became Chancellor after the Grand Coalition collapsed in 1930?', a: 'Heinrich Brüning (Centre Party), who relied heavily on President Hindenburg’s Article 48 decrees rather than Reichstag votes' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What was Brüning’s economic policy during the Depression?', a: 'Deflationary austerity—cutting government spending, lowering wages and benefits, and raising taxes—which worsened hardship' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Why was Brüning nicknamed the "Hunger Chancellor"?', a: 'Because austerity cuts and high unemployment pushed millions into severe poverty and hunger' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did Nazi election results surge during the Depression?', a: 'From 2.6% in 1928 to 18.3% in Sept 1930, and 37.3% (largest party) in July 1932' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Who tended to vote for the Nazi Party (NSDAP) during the Depression?', a: 'Unemployed workers, struggling middle-class savers and small business owners, farmers hurt by low prices, and young voters' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Why did many wealthy industrialists and landowners warm to Hitler?', a: 'They feared communism (KPD) and wanted strong anti-communist order, lower taxes/wages, and rearmament' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did Hitler’s public speaking and rallies appeal to crowds?', a: 'He used dramatic staging, simple emotional slogans, scapegoats, and forceful delivery to project strength and certainty' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What was the SA ("Stormtroopers" / Brownshirts)?', a: 'The Nazi paramilitary wing led by Ernst Röhm that intimidated rivals, broke up opposition meetings, and fought communists' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did street violence between Nazis and Communists affect voters?', a: 'Many middle-class and conservative citizens grew terrified of chaos and looked for a "strong man" to restore law and order' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What was the 25-Point Programme (1920)?', a: 'The Nazis’ early manifesto combining nationalism, anti-Semitism, cancellation of Versailles, Lebensraum, and social promises' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What did "Lebensraum" mean in Nazi ideology?', a: 'Living space in Eastern Europe to be conquered for the "Aryan" population, displacing or enslaving Slavs' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Who ran against Hitler in the 1932 Presidential election?', a: 'Paul von Hindenburg (backed by moderates as the lesser evil) and Ernst Thälmann (Communist leader)' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What happened in the 1932 Presidential election run-off?', a: 'Hindenburg won re-election with ~53%, while Hitler came second with ~36.8%—showing massive Nazi momentum' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Why did Hindenburg dismiss Chancellor Brüning in May 1932?', a: 'Hindenburg lost confidence in him over land reform plans, austerity, and political isolation' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Who became Chancellor after Brüning in June 1932?', a: 'Franz von Papen, an aristocratic conservative politician with little Reichstag support' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What happened in the July 1932 Reichstag election?', a: 'The Nazis won 230 seats (37.3%), becoming the largest single party, though still without an overall majority' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Why did Hitler refuse to become Vice-Chancellor under von Papen in 1932?', a: 'Hitler demanded full Chancellorship so he could control the government rather than serve as a junior figurehead' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What happened in the November 1932 Reichstag election?', a: 'Nazi support dipped slightly to ~33.1% (196 seats), leading some to think the Nazi peak might be passing' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Who succeeded von Papen as Chancellor in December 1932?', a: 'General Kurt von Schleicher, who tried to build broad backing including moderate Nazis and trade unions but failed' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did Franz von Papen engineer Hitler’s appointment as Chancellor in January 1933?', a: 'Piqued by Schleicher, von Papen struck a backroom deal with Hindenburg and conservatives to make Hitler Chancellor with conservatives boxing him in' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'When was Adolf Hitler appointed Chancellor of Germany?', a: '30 January 1933' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Why was the "boxing-in" strategy by von Papen and Hindenburg a fatal miscalculation?', a: 'Hitler had only three Nazis in the initial cabinet but quickly used state power, emergency laws, and terror to outmanoeuvre conservatives' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'When did the Reichstag Fire occur?', a: '27 February 1933, just days before the March 1933 election' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Who was arrested at the scene of the Reichstag Fire?', a: 'Marinus van der Lubbe, a young Dutch communist, whom the Nazis claimed was part of a wider communist plot' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did Hitler exploit the Reichstag Fire?', a: 'He persuaded Hindenburg to issue the Reichstag Fire Decree (28 Feb 1933), suspending civil liberties and arresting communists' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What happened in the March 1933 Reichstag election?', a: 'Despite intimidation and censorship, Nazis won 43.9% (288 seats) and allied with nationalists (DNVP) for a slim majority' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What was the Enabling Act (March 1933)?', a: 'A law allowing Hitler’s cabinet to pass laws without the Reichstag or President for four years, effectively ending democracy' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did Hitler get the two-thirds Reichstag majority needed for the Enabling Act?', a: 'By using SA intimidation, excluding/arresting Communist (KPD) members, and winning over the Centre Party while SPD voted against' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What was the Night of the Long Knives (30 June – 2 July 1934)?', a: 'A bloody purge in which the SS killed Ernst Röhm and dozens of top SA leaders along with rivals like Schleicher' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'Why did Hitler order the Night of the Long Knives?', a: 'Röhm’s SA wanted a "second revolution" and to absorb the army; purging Röhm won army loyalty and removed internal rivals' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'When did President Paul von Hindenburg die?', a: '2 August 1934' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'How did Hitler become "Führer" after Hindenburg’s death?', a: 'Hitler merged Chancellor and President into "Führer and Reich Chancellor" and made the army swear a personal oath of obedience' },
+                    { topic: 'Rise of the Nazis 1929–1934', q: 'What was "Gleichschaltung" (co-ordination)?', a: 'The Nazi process of bringing all aspects of German life—politics, law, media, youth, culture, and institutions—under Nazi control' },
+
+                    // 4. Life in Nazi Germany 1933–1945 (163-200)
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What happened to trade unions in May 1933?', a: 'They were banned, their leaders arrested, their funds seized, and replaced by the Nazi-controlled German Labour Front (DAF)' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What happened to other political parties by July 1933?', a: 'Socialists and other parties were banned or pressured to dissolve, making the NSDAP the sole legal party (One-Party State)' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What happened to local state governments (Länder) in 1933–1934?', a: 'State parliaments were abolished or subordinated to Nazi governors (Reichsstatthalter), centralising power in Berlin' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How did the legal system change under Nazi rule?', a: 'Judges joined the Nazi Lawyers League, special courts like the People’s Court tried political crimes, and law served the Führer' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'Who led the SS (Schutzstaffel) and how did it grow?', a: 'Heinrich Himmler; originally Hitler’s bodyguard, it grew into a powerful elite force running policing, racial policy, and camps' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was the Gestapo?', a: 'The secret state police, led by Reinhard Heydrich under Himmler, famous for surveillance, informers, and arrest without trial' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was the SD (Sicherheitsdienst)?', a: 'The SS intelligence and security service gathering information on real or suspected opponents and public mood' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What were early concentration camps like from 1933 onward?', a: 'Initially run by SA/SS for political prisoners (communists, socialists, critics) with harsh labour and beatings' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'Who ran the Reich Ministry of Public Enlightenment and Propaganda?', a: 'Joseph Goebbels' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How did the Nazis use radio to spread propaganda?', a: 'Cheap "People’s Receivers" (Volksempfänger) were mass-produced, broadcasts were state-controlled, and loudspeakers played speeches' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How were films, books, and newspapers controlled?', a: 'Censorship banned critical or Jewish/modernist works, book burnings took place (May 1933), and propaganda films promoted Nazi themes' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What were the Nuremberg Rallies?', a: 'Massive, choreographed annual Nazi spectacles featuring torches, banners, marching, and speeches to inspire awe and unity' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What were the "Three Ks" for women under Nazi ideology?', a: 'Kinder, Küche, Kirche (Children, Kitchen, Church), encouraging motherhood and domestic roles' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What policies did Nazis use to boost birth rates and marriage?', a: 'Marriage loans (reduced per child), the Mother’s Cross medal, and Nazi women’s groups—though labour shortages later drew women back to work' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What were the Hitler Youth (Hitlerjugend) and BDM?', a: 'State youth organisations training boys physically and militarily, and girls (League of German Maidens) for domestic life and motherhood' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How did the Nazis reshape school education?', a: 'Curricula emphasised nationalism, physical fitness, obedience, and Nazi racial theory, while textbooks and teachers were brought into line' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was the Reich Church ("German Christians")?', a: 'A pro-Nazi Protestant movement trying to blend Christianity with Nazi ideology and remove Jewish influences' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'Who was Martin Niemöller and what was the Confessing Church?', a: 'Pastors including Niemöller and Dietrich Bonhoeffer formed the Confessing Church to resist Nazi interference in Christian teaching' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was the 1933 Concordat?', a: 'An agreement between the Nazi regime and the Vatican promising religious freedom for Catholics in exchange for staying out of politics' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'Who were the Swing Youth ("Swingjugend") and Edelweiss Pirates?', a: 'Youth subcultures that rejected Nazi youth rules—Swing Youth listened to banned jazz, while Edelweiss Pirates mocked and clashed with Hitler Youth' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'Who was the White Rose group?', a: 'A non-violent student resistance group at Munich University (including Hans and Sophie Scholl) that distributed anti-Nazi leaflets in WWII' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was the July Bomb Plot of 1944?', a: 'An assassination attempt against Hitler led by Colonel Claus von Stauffenberg using a briefcase bomb at the Wolf’s Lair; it failed' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was the Reich Labour Service (RAD)?', a: 'A scheme requiring young men to do public work (draining marshes, building roads, forestry), initially voluntary and later compulsory' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How did building autobahns (motorways) help Germany?', a: 'It created jobs, improved transport across Germany, and supported military mobility—though total job creation was smaller than claimed' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How did rearmament drive economic recovery from 1935 onward?', a: 'Massive government spending on weapons, ships, aircraft, uniforms, and factories rapidly absorbed unemployed workers' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was "Strength through Joy" (Kraft durch Freude / KdF)?', a: 'A Nazi leisure organisation offering cheap holidays, concerts, sports, and savings schemes (like the Volkswagen) to reward workers' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was "Beauty of Labour" (Schönheit der Arbeit)?', a: 'A KdF campaign encouraging employers to improve workplace conditions like canteens, washrooms, and lighting' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How did Nazi policies manipulate unemployment statistics?', a: 'Women and Jews were pushed out of official workforce figures, prisoners weren’t counted, and conscripts/RAD workers lowered totals' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'Who was Hjalmar Schacht vs. Hermann Göring in the Nazi economy?', a: 'Schacht favoured cautious financial management, while Göring pushed aggressive four-year rearmament and autarky (self-sufficiency)' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was the April 1933 boycott of Jewish businesses?', a: 'An early nationwide Nazi action posting SA guards outside Jewish shops, doctors, and lawyers to deter customers' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What were the Nuremberg Laws of September 1935?', a: 'Laws stripping Jews of German citizenship and banning marriage or sexual relations between Jews and non-Jewish Germans' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What was "Aryanisation"?', a: 'The forced transfer or seizure of Jewish-owned businesses, property, and assets into non-Jewish German hands' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What happened during Kristallnacht ("Night of Broken Glass") in November 1938?', a: 'Nationwide Nazi-instigated attacks destroying synagogues, shops, and homes, killing ~90+ Jews and arresting ~30,000 Jewish men' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How did Nazi persecution escalate from discrimination to genocide during WWII?', a: 'From boycotts and laws in the 1930s to ghettos, mobile killing squads (Einsatzgruppen), and extermination camps ("Final Solution")' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'Which other minority groups were persecuted by the Nazi regime?', a: 'Roma and Sinti ("Gypsies"), disabled people (including the secret T4 murder programme), Jehovah’s Witnesses, and gay men' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'Who was Albert Speer and what was "Total War" (1943–1944)?', a: 'Armaments minister Speer streamlined war production and used forced labour as Germany shifted to "Total War" after defeats like Stalingrad' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'How did Allied bombing affect German civilians from 1942–1945?', a: 'Heavy British and US air raids destroyed cities (such as Hamburg and Dresden), caused severe casualties, and shattered civilian morale' },
+                    { topic: 'Life in Nazi Germany 1933–1945', q: 'What happened to Germany in spring 1945 as WWII ended?', a: 'Allied forces invaded from east and west, cities lay in ruins, Hitler died by suicide in April 1945, and Germany surrendered in May 1945' }
+                ]
+            },
+            {
+                id: 'coldwar',
+                title: 'Conflict & Tension 1945–1972',
+                subtitle: 'East and West: Cold War Crises',
+                badge: '200 Cards',
+                badgeClass: 'bg-[#2E6F40] text-[#FAF7F2]',
+                items: [
+                    // 1. Origins of the Cold War 1945–1949 (1-55)
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What is a "Cold War"?', a: 'A state of intense ideological, political, and military rivalry without direct full-scale fighting between the USA and USSR' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What core ideological differences divided the USA and USSR?', a: 'The USA practised capitalist democracy with free elections and private property; the USSR was a one-party communist state with state-owned industry' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Why did Stalin distrust Britain and the USA during World War II?', a: 'Western Allies delayed opening a Second Front in France until June 1944 while the USSR suffered over 20 million deaths' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Who were the "Big Three" at the Yalta Conference (February 1945)?', a: 'Franklin D. Roosevelt (USA), Winston Churchill (UK), and Joseph Stalin (USSR)' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was agreed about Germany and Berlin at Yalta (Feb 1945)?', a: 'Germany and Berlin would each be divided into four occupation zones (US, UK, French, Soviet) and pay reparations' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What did Yalta decide about liberated Eastern European countries?', a: 'Under the Declaration on Liberated Europe, countries were promised free democratic elections—though Stalin saw Eastern Europe as a Soviet buffer zone' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What caused tension over Poland at Yalta and Potsdam?', a: 'Stalin wanted Poland’s borders shifted west and a pro-Soviet government (Lublin Poles), while Britain/USA backed the democratic London Poles' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What changed between Yalta (Feb 1945) and Potsdam (July–Aug 1945)?', a: 'Roosevelt died and was replaced by anti-communist Harry Truman; Churchill was replaced mid-conference by Clement Attlee; USA tested the atomic bomb' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How did the US atomic bomb test in July 1945 affect Potsdam?', a: 'Truman became tougher with Stalin, while Stalin felt threatened and accelerated the Soviet nuclear weapons programme' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'When were atomic bombs dropped on Hiroshima and Nagasaki?', a: '6 August and 9 August 1945, ending WWII in the Pacific and ushering in the nuclear age' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was agreed at the Potsdam Conference (July–August 1945)?', a: 'Confirmed the four zones of Germany, demilitarisation, denazification, war crimes trials (Nuremberg), and reparations from each power’s own zone' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Why did Stalin want a "buffer zone" of friendly states in Eastern Europe?', a: 'To protect the USSR from future Western invasions after being invaded through Eastern Europe in 1914 and 1941' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What were "Salami Tactics" used by Stalin in Eastern Europe (1945–1948)?', a: 'Eliminating non-communist opposition slice by slice—using coalitions, rigged elections, arrests, and intimidation to install communist regimes' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How did the USSR take control of Poland between 1945 and 1947?', a: 'Non-communist leaders like Stanisław Mikołajczyk were harassed or exiled, and rigged January 1947 elections gave communists total power' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How did Czechoslovakia fall to communist rule in February 1948?', a: 'Communists staged an armed coup in Prague, forcing out non-communist ministers; Foreign Minister Jan Masaryk died mysteriously' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was George Kennan’s "Long Telegram" (February 1946)?', a: 'A report from the US diplomat in Moscow warning that the USSR was hostile and expansionist, recommending firm US "containment"' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was the Novikov Telegram (September 1946)?', a: 'A report by the Soviet ambassador in Washington claiming the USA sought world domination and was preparing for war against the USSR' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was Winston Churchill’s "Iron Curtain" speech (March 1946)?', a: 'A speech in Fulton, Missouri warning that an "Iron Curtain" had descended across Europe dividing Soviet-controlled East from the free West' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How did Stalin react to Churchill’s Iron Curtain speech?', a: 'He compared Churchill to Hitler, called the speech warmongering, and tightened Soviet control over Eastern Europe' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What triggered the Truman Doctrine in March 1947?', a: 'Britain announced it could no longer afford to support the Greek government against communist rebels in the Greek Civil War' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What did the Truman Doctrine (12 March 1947) state?', a: 'That the USA would provide political, military, and economic aid to free peoples resisting armed minorities or outside pressures (containment)' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How much aid did the US Congress approve for Greece and Turkey under the Truman Doctrine?', a: '$400 million in economic and military assistance, helping defeat communist rebels in Greece' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was the Marshall Plan (European Recovery Program, announced June 1947)?', a: 'A massive US aid programme (~$13 billion) offering grants and goods to rebuild war-torn European economies and prevent communism' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Why did Stalin forbid Eastern European countries from accepting Marshall Aid?', a: 'He called it "dollar imperialism" designed to buy US influence and weaken Soviet control over its satellite states' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was Cominform (established September 1947)?', a: 'The Communist Information Bureau, created by Stalin to coordinate communist parties across Europe and enforce Moscow’s line' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was Comecon (established January 1949)?', a: 'The Council for Mutual Economic Assistance, Stalin’s economic alternative to the Marshall Plan linking Eastern Bloc trade to the USSR' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Why was Yugoslavia expelled from Cominform in 1948?', a: 'Its communist leader Josip Broz Tito liberated his country without Soviet troops and refused to take orders from Stalin' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was "Bizonia" and "Trizonia" in post-war Germany?', a: 'The merging of the US and British occupation zones (1947) and later the French zone (1948) to rebuild West Germany’s economy' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What triggered the Berlin Blockade in June 1948?', a: 'Western Allies introduced a new currency (the Deutschmark) in Trizonia and West Berlin without consulting Stalin' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What did Stalin do during the Berlin Blockade (June 1948 – May 1949)?', a: 'He cut off all road, rail, and canal links between West Germany and West Berlin to force Western Allies out of the city' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How did the Western Allies respond to the Berlin Blockade?', a: 'They launched the Berlin Airlift (Operation Vittles), flying food, coal, and medicine into West Berlin for 11 months' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How intensive was the Berlin Airlift at its peak?', a: 'Allied planes landed in West Berlin roughly every 60–90 seconds, delivering over 2.3 million tons of supplies across 277,000+ flights' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Why didn’t Stalin shoot down Allied planes during the Berlin Airlift?', a: 'Shooting down Western planes would have been an act of war risking US nuclear retaliation' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'When did Stalin lift the Berlin Blockade, and what were its consequences?', a: 'May 1949; it was a major propaganda victory for the West and accelerated the permanent division of Germany' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What were the two German states created in 1949?', a: 'The Federal Republic of Germany (West Germany, FRG) in May 1949, and the German Democratic Republic (East Germany, GDR) in October 1949' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'When was NATO formed and what is its core principle?', a: 'April 1949; North Atlantic Treaty Organization, based on collective security (an attack on one member is an attack on all)' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'When did the USSR successfully test its first atomic bomb?', a: 'August 1949 ("Joe 1"), ending the US nuclear monopoly years earlier than Western intelligence expected' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Who won the Chinese Civil War in October 1949?', a: 'Mao Zedong’s Chinese Communist Party, establishing the People’s Republic of China and alarming the USA' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was the Domino Theory?', a: 'The US belief that if one country fell to communism, neighbouring countries would fall one after another like dominoes' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was NSC-68 (1950)?', a: 'A top-secret US policy paper calling for a massive increase in military spending to contain global communism' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Why was West Berlin geographically vulnerable during the Cold War?', a: 'It was a capitalist enclave located 100 miles inside the Soviet-controlled zone of East Germany' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was the "Iron Curtain" in practical terms by 1949?', a: 'Heavily guarded borders, barbed wire, watchtowers, and censorship separating Soviet-dominated Eastern Europe from Western Europe' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How did Stalin justify Soviet actions in Eastern Europe between 1945 and 1948?', a: 'He argued the USSR needed friendly neighbours for security and accused the West of aggressive encirclement' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What happened to Hungary’s democracy between 1945 and 1948?', a: 'Although the non-communist Smallholders Party won the 1945 election, Soviet-backed communists took control of police and forced rivals out' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Who was the first Chancellor of West Germany (FRG) in 1949?', a: 'Konrad Adenauer, who firmly aligned West Germany with the USA and Western Europe' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Who was the communist leader of East Germany (GDR)?', a: 'Walter Ulbricht, who built a strict Soviet-style socialist state' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was the Berlin "Candy Bomber" (Gail Halvorsen) famous for?', a: 'Dropping tiny parachutes carrying sweets to West Berlin children during the 1948–49 Airlift, boosting Western goodwill' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'Why did Britain and France support the creation of West Germany in 1948–49?', a: 'A prosperous, democratic West Germany was seen as vital for European economic recovery and a bulwark against Soviet expansion' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'What was the Sino-Soviet Treaty of Friendship (February 1950)?', a: 'An alliance between Stalin’s USSR and Mao’s Communist China, heightening US fears of a united communist bloc' },
+                    { topic: 'Origins of the Cold War 1945–1949', q: 'How did the Truman Doctrine change US foreign policy?', a: 'It permanently ended traditional US isolationism and committed America to global intervention against communism' },
+
+                    // 2. Development of the Cold War 1949–1960 (56-110)
+                    { topic: 'Development of the Cold War 1949–1960', q: 'How was Korea divided after World War II in 1945?', a: 'Along the 38th Parallel: a communist North led by Kim Il-sung and a US-backed South led by Syngman Rhee' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'When did the Korean War begin and how did it start?', a: '25 June 1950, when North Korean forces invaded South Korea with Stalin’s approval and Soviet weapons' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'How was the UN able to send troops to defend South Korea in 1950?', a: 'The USSR was boycotting the UN Security Council over the refusal to seat Communist China, so it could not veto the resolution' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Who commanded the UN forces in Korea and led the Inchon landings (Sept 1950)?', a: 'US General Douglas MacArthur, who pushed North Korean forces back across the 38th Parallel toward the Chinese border' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Why did China enter the Korean War in October–November 1950?', a: 'Mao Zedong feared a US invasion of China as UN troops neared the Yalu River, sending hundreds of thousands of Chinese troops' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Why did President Truman dismiss General MacArthur in April 1951?', a: 'MacArthur publicly demanded invading China and using atomic bombs, threatening a wider world war and defying presidential authority' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'How and when did the Korean War end?', a: 'An armistice was signed in July 1953 leaving Korea divided along the 38th Parallel after ~3 million deaths' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What were the wider Cold War consequences of the Korean War?', a: 'US military spending tripled, SEATO was formed (1954), and containment expanded firmly into Asia' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was the Hydrogen Bomb ("H-Bomb") tested by the USA in 1952 and USSR in 1953?', a: 'A thermonuclear weapon roughly 1,000 times more powerful than the Hiroshima atomic bomb' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was "Mutually Assured Destruction" (MAD)?', a: 'The nuclear deterrence doctrine that if either superpower launched a nuclear attack, both would be completely destroyed' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was President Eisenhower’s "New Look" defence policy (1953)?', a: 'Relying on nuclear weapons and "massive retaliation" rather than expensive large conventional armies' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was "Brinkmanship" associated with US Secretary of State John Foster Dulles?', a: 'Pushing dangerous confrontations right to the edge ("brink") of nuclear war to force the opponent to back down' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'When did Joseph Stalin die, and who emerged as the new Soviet leader?', a: 'March 1953; after a power struggle, Nikita Khrushchev became leader of the USSR' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was Khrushchev’s "Secret Speech" (February 1956)?', a: 'A speech to the 20th Party Congress denouncing Stalin’s brutal purges and cult of personality, launching "de-Stalinisation"' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What did Khrushchev mean by "Peaceful Coexistence"?', a: 'That capitalism and communism could compete economically, scientifically, and ideologically without fighting a nuclear war' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Why was the Warsaw Pact formed in May 1955?', a: 'As a Soviet-led military alliance of Eastern Bloc states in direct response to West Germany joining NATO' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What happened during the Polish protests of June 1956?', a: 'Workers in Poznań rioted for better pay and freedom; Khrushchev accepted moderate reformer Władysław Gomułka so long as Poland stayed in the Warsaw Pact' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What sparked the Hungarian Uprising in October 1956?', a: 'Students and workers in Budapest protested against Stalinist repression, low living standards, and Soviet control, inspired by de-Stalinisation' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Who became Prime Minister of Hungary during the 1956 Uprising, and what reforms did he propose?', a: 'Imre Nagy, who promised free elections, non-communist parties, and Hungary’s withdrawal from the Warsaw Pact' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Why did Khrushchev crush the Hungarian Uprising in November 1956?', a: 'He could not allow Hungary to leave the Warsaw Pact and become neutral, fearing other Eastern Bloc states would follow' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What happened when Soviet tanks invaded Budapest on 4 November 1956?', a: 'After fierce street fighting, ~20,000 Hungarians were killed, 200,000 fled as refugees, and Imre Nagy was later executed' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Why did the USA not send military help to Hungary in 1956?', a: 'Hungary was inside the Soviet sphere of influence, Eisenhower feared triggering nuclear war, and the West was distracted by the Suez Crisis' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was the Space Race and how did it begin in October 1957?', a: 'Superpower competition in space technology; the USSR shocked the USA by launching Sputnik 1, the first artificial satellite' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Why did Sputnik 1 alarm the USA in 1957?', a: 'The rocket that launched Sputnik could also carry nuclear warheads (ICBMs) across continents to hit American cities' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Who was the first human in space (April 1961)?', a: 'Soviet cosmonaut Yuri Gagarin aboard Vostok 1, followed by US astronaut Alan Shepard a month later' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was the "Missile Gap" fear in the USA in the late 1950s?', a: 'The mistaken belief (used by JFK in 1960) that the USSR had built far more ICBMs than the USA' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was Khrushchev’s Berlin Ultimatum (November 1958)?', a: 'Khrushchev demanded Western Allies leave West Berlin within 6 months and turn it into a demilitarised "free city"' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Why was West Berlin such a problem for East Germany and Khrushchev by 1958?', a: 'Between 1949 and 1961, nearly 3 million East Germans—many skilled doctors, engineers, and teachers—fled to the West via Berlin ("brain drain")' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What happened at the Camp David Summit (September 1959)?', a: 'Khrushchev visited the USA and met Eisenhower, temporarily easing tension and withdrawing the 6-month Berlin ultimatum' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What happened during the U-2 Spy Plane Crisis (May 1960)?', a: 'A US U-2 spy plane piloted by Gary Powers was shot down over the USSR; Eisenhower initially denied spying until Khrushchev produced the pilot' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'How did the U-2 Crisis affect the Paris Summit (May 1960)?', a: 'Khrushchev stormed out when Eisenhower refused to apologise, wrecking the summit and ending the thaw in relations' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What happened in French Indochina / Vietnam at Dien Bien Phu in 1954?', a: 'Communist Viet Minh forces defeated France, leading to the Geneva Accords dividing Vietnam temporarily at the 17th Parallel' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Who was Ho Chi Minh?', a: 'The communist nationalist leader of North Vietnam who fought against French colonial rule and later US-backed South Vietnam' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What happened in the Cuban Revolution of January 1959?', a: 'Fidel Castro and Che Guevara overthrew the corrupt US-backed dictator Fulgencio Batista in Cuba, just 90 miles from Florida' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'Why did relations between Castro’s Cuba and the USA break down in 1959–1960?', a: 'Castro nationalised US-owned sugar plantations and oil refineries; the USA banned Cuban sugar imports and cut diplomatic ties' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'How did the USSR take advantage of the US-Cuba split in 1960?', a: 'Khrushchev bought Cuban sugar and supplied Cuba with oil, economic aid, and weapons' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What were the "Kitchen Debates" (July 1959)?', a: 'An impromptu televised debate between US Vice President Richard Nixon and Nikita Khrushchev in Moscow over capitalism vs. communism' },
+                    { topic: 'Development of the Cold War 1949–1960', q: 'What was Radio Free Europe?', a: 'A US-funded radio station broadcasting anti-communist news into Eastern Europe, encouraging hopes of Western support in 1956' },
+
+                    // 3. Transformation of the Cold War 1960–1972 (111-165)
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What happened at the Vienna Summit between JFK and Khrushchev (June 1961)?', a: 'Khrushchev thought young President Kennedy seemed weak and renewed his ultimatum demanding Western withdrawal from Berlin' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'When was the Berlin Wall first erected?', a: 'Overnight on 12–13 August 1961, starting with barbed wire and quickly replaced by a heavily guarded concrete wall' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'Why did Khrushchev build the Berlin Wall in August 1961?', a: 'To stop the massive refugee exodus ("brain drain") from East to West Berlin without risking a direct military clash with the USA' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What happened at Checkpoint Charlie in October 1961?', a: 'US and Soviet tanks faced off barrel-to-barrel for 16 hours over Allied access rights to East Berlin before both sides backed down' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What did President Kennedy say in his famous June 1963 Berlin speech?', a: '"Ich bin ein Berliner" ("I am a Berliner"), showing US solidarity with West Berliners and mocking communism for needing a wall' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'How did the Berlin Wall impact Cold War tensions in Europe?', a: 'It divided families and killed ~140+ escapees, yet stabilised the Berlin crisis by removing West Berlin as a flashpoint for war' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was the Bay of Pigs Invasion (April 1961)?', a: 'A failed CIA-trained invasion of Cuba by 1,400 anti-Castro Cuban exiles, which humiliated JFK and pushed Castro into a Soviet alliance' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'Why did Khrushchev place nuclear missiles in Cuba in 1962?', a: 'To defend Cuba from another US invasion, close the missile gap cheaply, and counter US Jupiter missiles stationed in Turkey' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'How did the USA discover Soviet missile sites in Cuba on 14 October 1962?', a: 'Photographs taken by a US U-2 reconnaissance plane revealed medium-range nuclear missile launch pads under construction' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What action did JFK choose during the Cuban Missile Crisis (22 October 1962)?', a: 'A naval "quarantine" (blockade) around Cuba to stop Soviet ships carrying missiles, avoiding an immediate air strike or invasion' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What happened during the 13 days of the Cuban Missile Crisis (16–28 October 1962)?', a: 'Soviet ships turned back at the blockade line, a US U-2 plane was shot down over Cuba ("Black Saturday"), and the world stood on the brink of nuclear war' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'How was the Cuban Missile Crisis resolved on 28 October 1962?', a: 'Khrushchev agreed to dismantle and remove Soviet missiles from Cuba; JFK publicly pledged not to invade Cuba and secretly agreed to remove US missiles from Turkey' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was the Moscow–Washington "Hotline" (1963)?', a: 'A direct teletype communication link installed between the White House and Kremlin so leaders could communicate instantly in a crisis' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was the Limited Test Ban Treaty (August 1963)?', a: 'An agreement signed by the USA, USSR, and UK banning nuclear weapon tests in the atmosphere, outer space, and underwater' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'How did the Cuban Missile Crisis affect Khrushchev’s career?', a: 'Soviet hardliners viewed the outcome as a humiliation, contributing to Khrushchev’s removal from power in October 1964' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'Who replaced Khrushchev as Soviet leader in 1964?', a: 'Leonid Brezhnev' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was the Gulf of Tonkin Resolution (August 1964)?', a: 'A US Congressional resolution giving President Lyndon B. Johnson broad authority to escalate US military involvement in Vietnam' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was Operation Rolling Thunder (1965–1968)?', a: 'A sustained US bombing campaign against North Vietnam aimed at stopping support for Viet Cong guerrillas in South Vietnam' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was the Tet Offensive (January 1968)?', a: 'A massive surprise attack by North Vietnamese and Viet Cong forces across South Vietnam that shocked the US public and turned opinion against the war' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'How did the Vietnam War encourage the USA to seek Détente?', a: 'The war cost billions of dollars, caused severe domestic unrest, and convinced President Nixon to seek better relations with the USSR and China' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'Who led the Prague Spring reforms in Czechoslovakia in 1968?', a: 'Alexander Dubček, who became First Secretary of the Czechoslovak Communist Party in January 1968' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What did Alexander Dubček mean by "Socialism with a human face"?', a: 'Keeping Czechoslovakia socialist and inside the Warsaw Pact while allowing freedom of speech, press freedom, travel, and limited market reforms' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'Why did Leonid Brezhnev invade Czechoslovakia in August 1968?', a: 'Brezhnev feared relaxed censorship and democratic reforms would spread to neighbouring Warsaw Pact countries and weaken Soviet control' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'How did Czech citizens resist the Warsaw Pact invasion of August 1968?', a: 'Mostly through non-violent civil resistance: removing street signs, arguing with Soviet tank crews, and later student Jan Palach’s self-immolation protest' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was the Brezhnev Doctrine (1968)?', a: 'The Soviet policy declaring that the USSR had the right to intervene militarily in any Warsaw Pact country if communist rule was threatened' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was the Nuclear Non-Proliferation Treaty (1968)?', a: 'An international treaty where nuclear powers agreed not to share nuclear weapons technology with non-nuclear countries' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What does "Détente" mean in Cold War history?', a: 'A period of easing tensions and improved diplomatic cooperation between the USA and USSR from the late 1960s through the 1970s' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was "Ostpolitik" pursued by West German Chancellor Willy Brandt?', a: 'A policy of improving relations, trade, and recognition between West Germany and East Germany/Eastern Europe in the early 1970s' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was "Ping-Pong Diplomacy" (1971)?', a: 'An exchange of table tennis players between the USA and Communist China that thawed hostility and paved the way for Nixon’s visit' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'Why was President Richard Nixon’s visit to Beijing in February 1972 historic?', a: 'Nixon became the first US President to visit Communist China, exploiting the Sino-Soviet split to pressure the USSR into negotiations' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was the Sino-Soviet Split?', a: 'The growing ideological and border rivalry between the USSR and Mao’s China during the 1960s, culminating in border clashes in 1969' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'What was agreed in the SALT I Treaty (May 1972)?', a: 'Strategic Arms Limitation Talks signed by Nixon and Brezhnev in Moscow, capping ICBMs and SLBMs for 5 years and limiting Anti-Ballistic Missiles (ABM Treaty)' },
+                    { topic: 'Transformation of the Cold War 1960–1972', q: 'Why was SALT I significant despite not reducing existing nuclear stockpiles?', a: 'It was the first major superpower agreement to limit strategic nuclear weapons and symbolised the height of Détente' },
+
+                    // 4. Key Leaders, Doctrines & Treaties (166-200)
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the Outer Space Treaty (1967)?', a: 'An agreement banning the placement of nuclear weapons or weapons of mass destruction in orbit or on the Moon' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Who was Nikita Khrushchev’s rival who led the hardline Stalinist faction until 1957?', a: 'Vyacheslav Molotov, former Soviet Foreign Minister' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the Eisenhower Doctrine (1957)?', a: 'A US pledge to provide economic or military aid to Middle Eastern countries threatened by international communism' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What happened during the Suez Crisis (October–November 1956)?', a: 'Britain, France, and Israel invaded Egypt after Nasser nationalised the Suez Canal; the USA forced them to withdraw, distracting the West during Hungary' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Who was Francis Gary Powers?', a: 'The American CIA pilot whose U-2 spy plane was shot down over Sverdlovsk in the USSR on 1 May 1960' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was "Flexible Response" introduced by President Kennedy?', a: 'A defence strategy expanding conventional forces alongside nuclear weapons so the USA had options short of all-out nuclear war' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Who was Robert McNamara?', a: 'US Secretary of Defense under Kennedy and Johnson who helped manage the Cuban Missile Crisis and US involvement in Vietnam' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Who was Dean Rusk?', a: 'US Secretary of State during the Berlin Wall crisis and Cuban Missile Crisis, famous for saying "We’re eyeball to eyeball and I think the other fellow just blinked"' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Who was Vasili Arkhipov during the Cuban Missile Crisis?', a: 'A Soviet submarine officer who refused to authorise launching a nuclear torpedo when US ships dropped depth charges, preventing nuclear war' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the "Basic Treaty" (1972)?', a: 'An agreement between West Germany and East Germany recognising each other’s existence and expanding trade and travel' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the Apollo 11 Moon Landing (July 1969)?', a: 'US astronauts Neil Armstrong and Buzz Aldrin became the first humans to walk on the Moon, winning the Space Race for the USA' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Who was Henry Kissinger?', a: 'President Nixon’s National Security Advisor and Secretary of State who orchestrated Détente, SALT I, and the opening to China' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was "Triangular Diplomacy"?', a: 'Nixon and Kissinger’s strategy of improving ties with China so the USSR would compromise with the USA to avoid isolation' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the Four-Power Agreement on Berlin (1971)?', a: 'An agreement by the USA, USSR, UK, and France guaranteeing unhindered Western access to West Berlin and easing tensions in the city' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Why did the USSR want Détente by 1970?', a: 'The Soviet economy was stagnating under heavy military spending, it needed Western grain/technology, and it feared war with China' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the Prague Spring "Action Programme" (April 1968)?', a: 'Dubček’s reform blueprint ending press censorship, allowing criticism of the government, and decentralising economic planning' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Who replaced Alexander Dubček as Czechoslovak leader in April 1969?', a: 'Gustáv Husák, a hardline pro-Soviet communist who reversed the Prague Spring reforms ("normalisation")' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the Hallstein Doctrine?', a: 'West Germany’s early Cold War policy of refusing diplomatic relations with any country (except the USSR) that recognised East Germany' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Why did West Germany join NATO in May 1955?', a: 'Western Allies allowed West Germany to rearm and join NATO to strengthen Western European defence against the USSR' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the Austrian State Treaty (May 1955)?', a: 'An agreement ending four-power Allied occupation of Austria in exchange for Austrian neutrality during the Cold War' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the "Domino Effect" concern in Southeast Asia?', a: 'US fear that communist victory in Vietnam would cause Laos, Cambodia, Thailand, and Malaya to fall to communism' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the CIA’s role in Iran (1953) and Guatemala (1954)?', a: 'Covert operations overthrowing governments seen as left-wing or pro-Soviet to protect US strategic and economic interests' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was "Radio Free Asia" / "Voice of America"?', a: 'US Cold War media broadcasts promoting Western democracy and countering Soviet propaganda worldwide' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the Stasi in East Germany?', a: 'East Germany’s feared secret police (Ministry for State Security), which used vast networks of citizen informers to crush dissent' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Who was Peter Fechter (August 1962)?', a: 'An 18-year-old East German shot by border guards while trying to cross the Berlin Wall and left to bleed to death in the "death strip"' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the "Death Strip" along the Berlin Wall?', a: 'A heavily mined, floodlit, raked-sand no-man’s-land between two walls guarded by armed East German soldiers with orders to shoot' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was EXCOMM during the Cuban Missile Crisis?', a: 'The Executive Committee of the National Security Council—JFK’s inner circle of advisors who debated how to respond to Soviet missiles' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What were the two letters Khrushchev sent JFK during the Cuban Missile Crisis?', a: 'A Friday night emotional letter offering to remove missiles if the US promised not to invade Cuba, followed by a Saturday harder letter adding Turkey' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'How did JFK’s "Trollope Ploy" solve the two-letter dilemma in October 1962?', a: 'JFK ignored Khrushchev’s harder second letter and publicly accepted the terms of the first letter while secretly agreeing on Turkey' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the "Arms Race" in Cold War terms?', a: 'The competitive buildup of nuclear warheads, bombers, ICBMs, and submarine-launched missiles (SLBMs) by the USA and USSR' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What is a "Second-Strike Capability"?', a: 'The ability to survive an enemy nuclear first strike and still retaliate with devastating nuclear weapons (e.g. via nuclear submarines)' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'What was the "Iron Curtain" divide in Berlin prior to August 1961?', a: 'Before the Wall, Berlin was the only place where citizens could freely walk or take the S-Bahn train between the Eastern and Western blocs' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Why did the French leave NATO’s integrated military command in 1966?', a: 'President Charles de Gaulle wanted an independent French nuclear deterrent ("Force de Frappe") and less US dominance in Europe' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'How did the Prague Spring divide the global communist movement?', a: 'Communist parties in Western Europe, Yugoslavia, and Romania condemned the Soviet invasion of Czechoslovakia' },
+                    { topic: 'Key Leaders, Doctrines & Treaties', q: 'Why is 1972 seen as a turning point in Cold War East–West relations?', a: 'Nixon visited both Beijing and Moscow, signing SALT I and ushering in Détente after years of nuclear brinkmanship' }
+                ]
+            },
+            {
+                id: 'health',
+                title: 'Health & the People',
+                subtitle: 'Britain c.1000 to the Present Day',
+                badge: '200 Cards',
+                badgeClass: 'bg-[#B5852A] text-[#FAF7F2]',
+                items: [
+                    // 1. Medieval & Renaissance Medicine (1-55)
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What was Hippocrates’ Theory of the Four Humours?', a: 'The ancient Greek belief that the body contained blood, phlegm, yellow bile, and black bile, and illness occurred when they were out of balance' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What was the Hippocratic Oath?', a: 'A promise sworn by doctors to maintain high ethical standards, keep patient confidentiality, and do no harm' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What was "Clinical Observation" championed by Hippocrates?', a: 'Carefully watching and recording a patient’s symptoms over time rather than blaming disease solely on gods or spirits' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did Galen develop Hippocrates’ ideas in Roman times?', a: 'He created the Theory of Opposites (e.g., treating a cold phlegm imbalance with hot pepper) and wrote hundreds of medical books' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What anatomical discovery did Galen make using a live pig?', a: 'He proved that the brain—not the heart—controls speech and movement via the nervous system' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Why did Galen make anatomical mistakes about the human body?', a: 'Human dissection was banned in Rome, so Galen dissected apes, pigs, and dogs and assumed human anatomy was identical' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Why did the Christian Church support Galen’s ideas throughout the Middle Ages?', a: 'Galen believed the body was designed by a single creator ("the Creator"), fitting Christian teaching, so questioning Galen was seen as heresy' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did the medieval Church both help and hinder medical progress?', a: 'It built over 1,100 hospitals and preserved ancient texts, but discouraged dissection and suppressed ideas that challenged Galen' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What were common supernatural/religious explanations for disease in Medieval Britain?', a: 'Belief that illness was God’s punishment for sin, caused by evil spirits, or influenced by astrological alignment of stars and planets' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What was the "Miasma" theory of disease?', a: 'The belief that foul-smelling air ("bad air") from rotting waste and swamps carried disease' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What were common humoral treatments in the Middle Ages?', a: 'Bloodletting (using leeches or cutting a vein) and purging (inducing vomiting or laxatives) to restore humoral balance' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did medieval doctors use "Urine Charts" (uroscopy)?', a: 'They examined the colour, thickness, smell, and even taste of a patient’s urine against a chart to diagnose humoral imbalances' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who were Barber-Surgeons in medieval Britain?', a: 'Trained through apprenticeships rather than university; they cut hair, pulled teeth, lanced boils, set bones, and performed amputations' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who were Apothecaries in the Middle Ages?', a: 'Spicers and herbalists who mixed and sold herbal remedies, ointments, and charms based on experience and guild training' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What role did women play in medieval healthcare?', a: 'Most sick people were cared for at home by mothers/wise women using herbal remedies, while women also worked as midwives' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What were medieval hospitals like (e.g., St Bartholomew’s, London)?', a: 'Run by monks and nuns, offering rest, warmth, prayer, and good food ("hospitality") rather than medical cures, often turning away infectious patients' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did Islamic medicine preserve and advance medical knowledge?', a: 'Muslim scholars translated Greek texts into Arabic, built advanced hospitals (Bimaristans), and encouraged clinical observation' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was Rhazes (Al-Razi)?', a: 'A Persian physician (c.865–925) who wrote over 200 books, distinguished smallpox from measles, and emphasized observing patients' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was Avicenna (Ibn Sina)?', a: 'Author of "The Canon of Medicine" (1025), a vast medical encyclopaedia used as a standard textbook in European universities for centuries' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What were the three main killers in medieval surgery?', a: 'Pain (shock), blood loss (haemorrhage), and post-operative infection' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did medieval surgeons try to control pain, bleeding, and infection?', a: 'Pain: wine/opium/mandrake; Bleeding: cauterisation with hot irons; Infection: wine or honey on wounds (though germ theory was unknown)' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was John of Arderne?', a: 'England’s most famous medieval surgeon (14th century), known for treating anal fistulas with opium pain relief and writing surgical manuals' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was Hugh and Theodoric of Lucca?', a: 'Medieval Italian surgeons who questioned Galen’s view that pus was needed for wounds to heal, cleaning wounds with wine instead' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Why were medieval towns so unhealthy?', a: 'Overcrowding, open cesspits, animals roaming streets, butchers dumping waste into rivers, and water drawn from polluted streams' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Why were medieval monasteries generally healthier than towns?', a: 'Monasteries were built near clean running water, had piped water systems, separate washrooms (lavers), latrines, and infirmaries' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'When did the Black Death reach Britain, and what proportion of the population died?', a: '1348; it killed roughly one-third to one-half of Britain’s population' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What actually caused the Black Death (1348)?', a: 'The bacterium Yersinia pestis, carried by fleas living on black rats (bubonic plague) and spread person-to-person via droplets (pneumonic plague)' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What did people in 1348 believe caused the Black Death?', a: 'God’s punishment for sin, miasma (bad air), alignment of Saturn, Jupiter and Mars, or poisoned wells' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did people try to prevent or cure the Black Death in 1348?', a: 'Flagellants whipped themselves to seek God’s forgiveness; people carried posies of herbs, bled patients, or burst buboes' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What was the Renaissance (c.1450–1700) and how did it help medicine?', a: 'A "rebirth" of learning encouraging questioning of old authorities, aided by the printing press (1450s) and realistic anatomical art' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was Andreas Vesalius and what did he publish in 1543?', a: 'Professor of surgery at Padua who published "The Fabric of the Human Body" ("De Humani Corporis Fabrica"), based on human dissections' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What mistakes of Galen did Vesalius prove wrong?', a: 'Vesalius showed the human jawbone is one bone (not two), the breastbone has 3 parts (not 7), and blood does not pass through invisible holes in the septum' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did Vesalius’s work spread so quickly across Europe?', a: 'Through the newly invented printing press and detailed anatomical illustrations commissioned from artists in Titian’s workshop' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was Ambroise Paré and what two major surgical breakthroughs did he make?', a: 'A French army surgeon who replaced boiling oil with soothing herbal ointment (egg yolk, rose oil, turpentine) and used silk ligatures instead of cautery' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Why were Paré’s ligatures initially risky in the 16th century?', a: 'Without knowledge of germs, unsterilised silk threads could introduce deep bacterial infections into wounds' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was William Harvey and what did he publish in 1628?', a: 'Royal physician to Charles I who published "An Anatomical Account of the Motion of the Heart and Blood", proving blood circulates one way' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did William Harvey prove the heart acts as a pump?', a: 'He dissected cold-blooded animals, calculated blood volume pumped per hour, and demonstrated one-way valves in veins using a tourniquet' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Why did Vesalius, Paré, and Harvey have limited immediate impact on everyday cures?', a: 'Knowing anatomy and blood flow did not immediately explain what caused infectious diseases or how to cure them' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What was the Great Plague of London (1665)?', a: 'The last major outbreak of bubonic plague in England, killing around 100,000 people in London' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did London authorities try to control the 1665 Great Plague?', a: 'Watchmen locked infected families inside houses marked with a red cross ("Lord have mercy upon us"), banned public gatherings, and killed stray dogs and cats' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Why did killing stray dogs and cats in 1665 actually make the plague worse?', a: 'Cats and dogs hunted the black rats that carried plague-infected fleas' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was Thomas Sydenham ("The English Hippocrates")?', a: 'A 17th-century doctor who rejected book learning in favour of bedside observation, classifying diseases like scarlet fever and prescribing iron for anaemia' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What was the Royal Society (founded 1660)?', a: 'A scientific body backed by Charles II that encouraged experiments, published "Philosophical Transactions", and shared new discoveries' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did Renaissance hospitals change after Henry VIII’s Dissolution of the Monasteries (1536–1540)?', a: 'Many monastic hospitals closed, forcing towns and charities to slowly establish new voluntary hospitals funded by wealthy donors' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who were "Quack" doctors in the 17th and 18th centuries?', a: 'Unqualified travelling salesmen who sold fake "cure-all" potions (patent medicines) containing alcohol or opium at fairs' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Who was John Hunter (1728–1793)?', a: 'A pioneering 18th-century Scottish surgeon and anatomist who trained Edward Jenner and promoted scientific observation in surgery' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'What was Inoculation (Variolation) brought to Britain in 1721?', a: 'Introduced by Lady Mary Wortley Montagu from Turkey; infecting healthy people with mild smallpox pus to build immunity—effective but risky' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'How did Edward Jenner discover vaccination in 1796?', a: 'Noticing milkmaids who caught cowpox never got smallpox, Jenner inoculated 8-year-old James Phipps with cowpox and later proved he was immune to smallpox' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'Why did many doctors and people oppose Jenner’s smallpox vaccination at first?', a: 'Jenner could not explain why it worked (no germ theory), inoculators feared losing income, and some feared turning into cows' },
+                    { topic: 'Medieval & Renaissance Medicine', q: 'When did the British government make smallpox vaccination compulsory?', a: '1853 (and strictly enforced from 1871), leading to a dramatic fall in smallpox deaths' },
+
+                    // 2. A Revolution in Medicine: 1800s (56-115)
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What was the theory of "Spontaneous Generation" before 1861?', a: 'The mistaken belief that decaying matter itself generated microbes and maggots rather than microbes coming from the air' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who was Louis Pasteur and what did he publish in 1861?', a: 'A French chemist who published his Germ Theory, using swan-necked flasks to prove microbes in the air cause decay and disease' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'How did Louis Pasteur’s swan-necked flask experiment work?', a: 'Boiled broth stayed sterile in a curved flask that trapped dust/microbes, but went mouldy once the neck was broken and air entered directly' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What is "Pasteurisation"?', a: 'Heating liquids like milk, wine, or beer gently to kill harmful bacteria without spoiling the taste' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who was Robert Koch and how did he advance Germ Theory in the 1870s–1880s?', a: 'A German doctor who proved specific bacteria cause specific diseases—identifying anthrax (1876), tuberculosis (1882), and cholera (1883)' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What laboratory techniques did Robert Koch pioneer?', a: 'Growing pure bacterial cultures on solid agar jelly in Petri dishes and staining bacteria with chemical dyes to photograph them' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'How did rivalry between Louis Pasteur and Robert Koch speed up medicine?', a: 'Franco-Prussian national rivalry spurred Pasteur’s team to develop vaccines for chicken cholera, anthrax (1881), and rabies (1885)' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who was Paul Ehrlich and what were "Magic Bullets"?', a: 'A student of Koch who developed Salvarsan 606 (1909)—the first chemical drug targeting a specific germ (syphilis) without harming the body' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Why was surgery in the early 1800s so dangerous despite anatomical knowledge?', a: 'Surgeons operated in blood-stained frock coats with unwashed hands, causing high rates of gangrene, sepsis, and shock' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What early anaesthetics were tried before 1847 and what were their drawbacks?', a: 'Nitrous oxide (laughing gas, too weak) and Ether (irritated lungs and was dangerously flammable)' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who discovered Chloroform as an effective anaesthetic in 1847?', a: 'James Young Simpson in Edinburgh, after inhaling vapours with colleagues at his dining table' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Why was Chloroform initially opposed by some doctors and Victorians?', a: 'Overdoses could stop the heart (such as Hannah Greener in 1848), and some religious critics opposed pain relief during childbirth' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'How did Queen Victoria help make Chloroform widely accepted?', a: 'She used chloroform during the birth of Prince Leopold in 1853 and praised it as "soothing, quieting and delightful"' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What was the "Black Period of Surgery" (c.1847–1867)?', a: 'With pain conquered by anaesthetics, surgeons attempted deeper, longer operations, causing infection death rates to rise sharply' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who was Joseph Lister and what did he pioneer in 1865–1867?', a: 'A Glasgow surgeon who read Pasteur’s Germ Theory and used carbolic acid spray and dressings to kill germs during operations (antiseptic surgery)' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'How dramatically did Joseph Lister reduce surgical mortality?', a: 'Death rates from infection on his Glasgow ward fell from around 46% to 15% within three years' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Why did many surgeons initially resist Joseph Lister’s antiseptic methods?', a: 'Carbolic acid cracked surgeons’ hands, slowed down operations, and many doctors still doubted invisible germs caused infection' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What is "Aseptic Surgery" that replaced antiseptic sprays by the 1890s?', a: 'Keeping germs out of the operating theatre altogether using steam-sterilised instruments, surgical gowns, masks, and rubber gloves (Halsted)' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who discovered blood groups in 1901, and why did it matter?', a: 'Karl Landsteiner discovered blood groups A, B, and O (later AB), preventing fatal clotting during blood transfusions' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'How did Florence Nightingale transform nursing during and after the Crimean War (1854–1856)?', a: 'At Scutari hospital she enforced strict hygiene, clean bedding, ventilation, and good food, cutting death rates from 42% to 2%' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What impact did Florence Nightingale’s "Notes on Nursing" (1859) and Training School have?', a: 'She turned nursing into a respected, trained profession for women and redesigned airy pavilion-style hospital wards' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who was Mary Seacole and what did she do in the Crimean War?', a: 'A Jamaican-Scottish nurse who funded her own travel to Crimea, set up the "British Hotel" near the front, and treated wounded soldiers' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who were Elizabeth Garrett Anderson and Sophia Jex-Blake?', a: 'Pioneers who overcame fierce male opposition to become Britain’s first qualified female doctors in the 1860s–1870s' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Why did public health collapse in Industrial Revolution towns (1800–1850)?', a: 'Rapid urbanisation packed workers into damp back-to-back slums with shared privies, open sewers, and polluted water supplies' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What was "Laissez-faire" attitude in early 19th-century government?', a: 'The belief that government should interfere as little as possible in people’s lives, business, or local town sanitation' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What did Edwin Chadwick’s 1842 Report prove?', a: 'That poor living conditions and filth caused disease, shortened workers’ life expectancy (e.g. 17 in Manchester), and cost taxpayers money in poor relief' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Why was the 1848 Public Health Act weak?', a: 'It set up a Central Board of Health, but its measures were optional—local councils did not have to clean up unless death rates were extreme' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'How did Dr John Snow prove how cholera spread in Soho in 1854?', a: 'He mapped every cholera death around Broad Street, traced cases to the Broad Street water pump, and removed the pump handle, stopping the outbreak' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Why did the government initially ignore John Snow’s 1854 discovery?', a: 'Germ theory had not yet been published (1861), so most officials still believed cholera was caused by miasma' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What was the "Great Stink" of London in summer 1858?', a: 'Hot weather baked raw sewage in the River Thames, creating an unbearable stench that forced Parliament to fund a proper sewer system' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Who built London’s massive underground sewer network (completed 1865)?', a: 'Engineer Joseph Bazalgette, who constructed 1,300 miles of brick sewers to carry waste away from the Thames' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'Why did the 1867 Reform Act help improve public health?', a: 'It gave working-class men in towns the vote, so politicians had to promise cleaner streets, housing, and water to win elections' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What did the 1875 Public Health Act make compulsory?', a: 'Local councils were forced to provide clean water, proper drainage and sewage disposal, street lighting, and appoint Medical Officers of Health' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'What was the 1875 Artisans’ Dwellings Act?', a: 'A law giving local councils powers to buy and demolish unhealthy slum housing and build better homes' },
+                    { topic: 'A Revolution in Medicine 1800s', q: 'How did Henry Baston / William Henry Fox Talbot or Wilhelm Röntgen transform diagnosis in 1895?', a: 'Wilhelm Röntgen discovered X-rays in 1895, allowing doctors to see broken bones and bullets inside the body without cutting it open' },
+
+                    // 3. Modern Medicine 1900–Present (116-165)
+                    { topic: 'Modern Medicine 1900–Present', q: 'How did Alexander Fleming discover penicillin in September 1928?', a: 'Returning from holiday, Fleming noticed a Penicillium mould spore had landed on a Petri dish and killed surrounding staphylococcus bacteria' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'Why was Alexander Fleming unable to turn penicillin into a usable drug?', a: 'He struggled to extract, purify, and stabilise the active penicillin juice in large quantities and moved on' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'Who developed penicillin into a life-saving injectable drug in 1939–1941?', a: 'Howard Florey and Ernst Chain at Oxford University, testing it first on mice and then policeman Albert Alexander in 1941' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'Why did Albert Alexander die in 1941 despite initially recovering with penicillin?', a: 'Supplies ran out (even after extracting penicillin from his urine) before his infection was completely cleared' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'How was penicillin mass-produced during World War II?', a: 'Florey secured US government funding and pharmaceutical companies (like Pfizer) used deep-tank fermentation to produce billions of doses by D-Day (1944)' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What is "Antibiotic Resistance" (e.g. MRSA)?', a: 'When bacteria evolve to survive antibiotic drugs due to overuse or patients not finishing courses, creating dangerous "superbugs"' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'How did World War I improve blood transfusions?', a: 'Doctors discovered sodium citrate stopped blood clotting and refrigeration allowed blood banks to be set up before battles like Cambrai (1917)' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'Who pioneered plastic surgery and skin grafts during World War I?', a: 'Sir Harold Gillies at Queen’s Hospital, Sidcup, developing "pedicle tubes" to reconstruct severe facial injuries' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'How did Archibald McIndoe advance plastic surgery in World War II?', a: 'He treated severely burned RAF pilots ("Guinea Pig Club") at East Grinstead using saline baths and innovative reconstructive surgery' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'How did WWI accelerate the use of X-rays?', a: 'Marie Curie equipped mobile X-ray vans ("Petites Curies") near the Western Front so surgeons could locate shrapnel quickly' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What was the Thomas Splint introduced in WWI?', a: 'A leg splint invented by Hugh Owen Thomas that kept broken femurs straight, cutting death rates from broken legs from 80% to 20%' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What was "Shell Shock" in WWI and how did attitudes change?', a: 'Severe psychological trauma caused by constant bombardment; initially treated as cowardice, it gradually became recognised as a medical condition (now PTSD)' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'Who discovered the structure of DNA in 1953, and using whose X-ray data?', a: 'Francis Crick and James Watson in Cambridge, using Rosalind Franklin and Maurice Wilkins’ X-ray crystallography images (Photo 51)' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'How has the discovery of DNA transformed modern medicine?', a: 'It enabled genetic screening for inherited diseases, personalised medicine, gene therapy, and mapping the Human Genome (2003)' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What is "Keyhole Surgery" (laparoscopy)?', a: 'Minimally invasive surgery using tiny incisions, fibre-optic cameras, and precision instruments—reducing pain, scarring, and recovery time' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'When was the world’s first human heart transplant performed, and by whom?', a: 'December 1967 in South Africa by Dr Christiaan Barnard (though immunosuppressant drugs like cyclosporine later made transplants far safer)' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What modern scanning technologies allow non-invasive internal diagnosis?', a: 'Ultrasound scans, CT scans (computerised X-rays), and MRI scans (magnetic resonance imaging)' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What treatments are used for cancer today?', a: 'Surgery, radiotherapy, chemotherapy, targeted immunotherapy drugs, and early screening programmes' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What did Charles Booth and Seebohm Rowntree’s social surveys (1889–1901) reveal?', a: 'That ~30% of people in London and York lived in extreme poverty due to low wages, illness, and old age—not laziness' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'Why did the Boer War (1899–1902) shock the British government into health reform?', a: 'Around 40% of British volunteers were rejected as physically unfit to fight due to rickets, bad teeth, and malnutrition' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What were the key Liberal Social Reforms (1906–1911)?', a: 'Free School Meals (1906), School Medical Inspections (1907), Old Age Pensions (1908), and the National Insurance Act (1911) for sick/unemployed workers' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What were the limitations of the 1911 National Insurance Act?', a: 'It covered insured workers for GP visits and sick pay, but did not cover their wives, children, or hospital treatment' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What was "Homes Fit for Heroes" after World War I?', a: 'David Lloyd George’s pledge leading to the 1919 Addison Act, which funded council house building to replace slums' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'How did World War II evacuation and rationing change attitudes to healthcare?', a: 'Evacuation exposed middle-class hosts to inner-city poverty, while rationing improved poor families’ nutrition and showed state planning worked' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What was the Beveridge Report (December 1942)?', a: 'A bestseller by Sir William Beveridge proposing a Welfare State "from cradle to grave" to slay the "Five Giants": Want, Disease, Ignorance, Squalor, and Idleness' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'When was the National Health Service (NHS) launched, and by which minister?', a: '5 July 1948, introduced by Labour Health Minister Aneurin Bevan' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What core principles underpinned the NHS in 1948?', a: 'Healthcare funded by taxation, universal for all citizens, and free at the point of delivery (including GPs, hospitals, dentists, and opticians)' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'Why did many doctors (BMA) initially oppose the creation of the NHS?', a: 'Doctors feared losing income, becoming salaried state employees, and losing clinical independence—Bevan won them over by allowing private beds' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'What challenges has the NHS faced since 1948?', a: 'Rising costs from an ageing population, expensive modern drugs/technology, waiting lists, and introducing prescription/dental charges from 1951' },
+                    { topic: 'Modern Medicine 1900–Present', q: 'How have government public health campaigns evolved in the 20th and 21st centuries?', a: 'From vaccination drives (polio, MMR) and Clean Air Acts (1956) to anti-smoking laws (2007 ban), sugar taxes, and healthy living campaigns' },
+
+                    // 4. Public Health, Surgery & Factors Across Time (166-200)
+                    { topic: 'Public Health, Surgery & Factors', q: 'What are the seven AQA "Factors" explaining medical change across time?', a: 'War, Superstition and Religion, Chance, Government, Communication, Science and Technology, and the Role of the Individual' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Give an example of "Chance" driving a medical breakthrough.', a: 'Fleming noticing mould on a contaminated Petri dish (1928) or Pasteur’s assistant accidentally using weakened chicken cholera bacteria' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Give an example of "War" accelerating medical progress.', a: 'Paré running out of boiling oil (1537), Nightingale reforming nursing in Crimea, or WWI/WWII driving blood banks, plastic surgery, and penicillin' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Give an example of "Communication" spreading medical knowledge.', a: 'The Renaissance printing press spreading Vesalius’s illustrations, or 19th-century medical journals like The Lancet sharing Lister’s work' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Give an example of "Science and Technology" transforming medicine.', a: 'High-powered microscopes enabling Koch to spot bacteria, Röntgen’s X-rays, or MRI scanners and surgical robots' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was the 1956 Clean Air Act?', a: 'A law passed after the deadly 1952 London Great Smog, creating smokeless zones in cities to cut coal smoke pollution' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Who was Sir Richard Doll and what did he prove in 1950?', a: 'A British epidemiologist who proved a clear statistical link between cigarette smoking and lung cancer' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What is "Alternative / Complementary Medicine" today?', a: 'Non-conventional treatments such as acupuncture, homeopathy, and herbal remedies used alongside or instead of mainstream medicine' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'How did the British National Blood Transfusion Service begin?', a: 'Started by Percy Lane Oliver in London in 1921 using voluntary donors on call, expanding nationwide during WWII' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was the "Thalidomide" tragedy in the late 1950s–early 1960s?', a: 'A morning-sickness drug that caused severe limb deformities in thousands of babies, leading to much stricter drug testing and safety laws' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'How did smallpox become the first human disease to be globally eradicated?', a: 'Through a worldwide WHO vaccination and surveillance campaign, officially declared eradicated in 1980' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was the "Miasma" belief’s accidental positive effect in Victorian Britain?', a: 'Even before germ theory was accepted, cleaning up foul-smelling sewage and rubbish to stop miasma helped reduce waterborne diseases' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Who was Ignaz Semmelweis (1847)?', a: 'A Hungarian doctor in Vienna who proved washing hands in chlorinated lime cut maternity ward childbed fever deaths dramatically' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was "Trepanning" in ancient and medieval surgery?', a: 'Drilling a hole into a patient’s skull to relieve pressure or supposedly let evil spirits escape' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was "Cauterisation" in medieval and Renaissance surgery?', a: 'Burning a wound with a red-hot iron or boiling oil to seal blood vessels and stop bleeding—causing agonising pain and tissue damage' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was a "Wound Man" diagram in medieval medical books?', a: 'An anatomical illustration showing all the different battle wounds a surgeon might treat on the body' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was the Doctrine of Signatures in Renaissance herbal medicine?', a: 'The belief that God marked plants with clues to what they cured—for example, lungwort’s spotted leaves resembling lungs' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'How did exploration of the Americas bring new remedies to Renaissance Europe?', a: 'New World plants such as cinchona bark (quinine for malaria), tobacco, and guaiacum were imported by apothecaries' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Who was Andreas Vesalius’s teacher in Paris who defended Galen?', a: 'Jacobus Sylvius, who claimed human bodies must have changed since Roman times rather than admit Galen was wrong' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Why did some medieval towns pass cleanliness laws (e.g., London 1388)?', a: 'Town councils fined butchers for dumping guts in streets and hired gong farmers to empty cesspits, though enforcement was patchy' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Who were "Gong Farmers" in medieval and Tudor towns?', a: 'Workers paid to dig out human waste from cesspits at night and cart it outside town walls' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was "King’s Evil" (Scrofula) in medieval and Stuart England?', a: 'A glandular swelling believed to be cured by the royal touch of the monarch during special ceremonies' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'How did the 1831–1832 Cholera epidemic affect Britain?', a: 'Cholera arrived from Asia via ports like Sunderland, killing tens of thousands rapidly through severe dehydration and sparking panic' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was "Back-to-Back" housing in Victorian industrial cities?', a: 'Cheap rows of terraced houses sharing three walls with neighbours, lacking through-ventilation, indoor toilets, or piped water' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Who was William Farr?', a: 'A Victorian statistician who collected birth, marriage, and death records from 1839, revealing stark links between dirty towns and early death' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What were "Voluntary Hospitals" in the 18th century (e.g., Guy’s, Westminster)?', a: 'Hospitals funded by wealthy philanthropists to treat the "deserving poor", where doctors gained experience and trained students' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'How did the 1858 Medical Act regulate doctors in Britain?', a: 'It created the General Medical Council (GMC) and an official register of qualified doctors, restricting unqualified quacks' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was "Prontosil" discovered by Gerhard Domagk in 1932?', a: 'The first sulphonamide antibacterial drug, which cured blood poisoning and opened the era of chemical antibiotics' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'How has life expectancy in Britain changed between c.1000 and today?', a: 'From roughly 30–35 years in the Middle Ages (due to high infant mortality and infection) to over 80 years today' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What is "Microsurgery"?', a: 'Precision surgery performed under high-powered operating microscopes to reconnect tiny blood vessels and nerves (e.g. reattaching severed fingers)' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'How did the 1919 Ministry of Health improve public health coordination?', a: 'It brought housing, sanitation, maternity care, and health insurance together under one central government department' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What was the Emergency Medical Service (EMS) during World War II?', a: 'A wartime system that nationalised hospitals to treat air-raid casualties, providing a practical blueprint for the 1948 NHS' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'Why did diphtheria and polio cases plummet in Britain in the 1940s–1950s?', a: 'Through free nationwide NHS immunisation programmes (diphtheria vaccine in 1940s, Salk/Sabin polio vaccines in 1950s)' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'How did laser surgery and robotics change operations in the late 20th/21st centuries?', a: 'Lasers seal blood vessels while cutting, and surgical robots (like Da Vinci) allow ultra-steady, minimally invasive procedures' },
+                    { topic: 'Public Health, Surgery & Factors', q: 'What role did the individual vs. government play in improving British public health?', a: 'Individuals like Chadwick, Snow, and Bevan gathered evidence and designed solutions, while government laws and funding made improvements universal' }
+                ]
+            },
+            {
+                id: 'elizabeth',
+                title: 'Elizabethan England',
+                subtitle: 'c.1568–1603: Troubles & Golden Age',
+                badge: '10 Cards',
+                badgeClass: 'bg-[#5A4532] text-[#FAF7F2]',
+                items: [
+                    { topic: 'Religion', q: 'The Religious Settlement (1559)', a: 'Elizabeth’s "Middle Way" via the Acts of Supremacy and Uniformity to unite Protestants and Catholics' },
+                    { topic: 'Plots & Rebellions', q: 'The Northern Rebellion (1569)', a: 'Catholic Earls of Northumberland and Westmorland rebelled to replace Elizabeth with Mary, Queen of Scots' },
+                    { topic: 'Religion', q: 'Papal Bull of Excommunication (1570)', a: 'Issued by Pope Pius V, releasing English Catholics from loyalty to Elizabeth and encouraging plots' },
+                    { topic: 'Plots & Rebellions', q: 'The Babington Plot (1586)', a: 'Decoded by Sir Francis Walsingham’s spies; proved Mary, Queen of Scots endorsed assassinating Elizabeth' },
+                    { topic: 'Exploration', q: 'Francis Drake’s Circumnavigation (1577–80)', a: 'Second voyage around the world; plundered Spanish treasure ships and boosted English prestige' },
+                    { topic: 'Foreign Conflict', q: 'The Spanish Armada (1588)', a: 'Philip II’s invasion fleet defeated by English fireships at Gravelines, faster ships, and severe storms' },
+                    { topic: 'Society', q: 'The 1601 Poor Law', a: 'Distinguished between the deserving poor (given relief) and idle vagrants (punished in houses of correction)' },
+                    { topic: 'Exploration', q: 'Sir Walter Raleigh & Roanoke', a: 'Attempted to establish England’s first permanent North American colony in Virginia in the 1580s' },
+                    { topic: 'Golden Age', q: 'Hardwick Hall', a: 'Elizabethan prodigy house built by Bess of Hardwick featuring huge glass windows ("more glass than wall")' },
+                    { topic: 'Golden Age', q: 'The Globe Theatre (1599)', a: 'Southbank playhouse associated with William Shakespeare where groundlings stood in the open pit' }
+                ]
+            }
+        ];
+
+        /**
+         * 1. WEB AUDIO API SOUND SYNTHESIZER
+         */
+        class SoundFX {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggle() {
+                this.enabled = !this.enabled;
+                const onIcon = document.getElementById('icon-sound-on');
+                const offIcon = document.getElementById('icon-sound-off');
+                const label = document.getElementById('sound-label');
+                if (this.enabled) {
+                    onIcon.classList.remove('hidden');
+                    offIcon.classList.add('hidden');
+                    label.textContent = 'SFX ON';
+                    this.tone(540, 'sine', 0.08, 0.12);
+                } else {
+                    onIcon.classList.add('hidden');
+                    offIcon.classList.remove('hidden');
+                    label.textContent = 'SFX OFF';
+                }
+            }
+
+            tone(freq, type = 'sine', duration = 0.15, vol = 0.15, delay = 0) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration);
+                } catch (e) {
+                    // Fail silently if blocked
+                }
+            }
+
+            correct(streak = 1) {
+                const base = Math.min(440 + streak * 32, 780);
+                this.tone(base, 'triangle', 0.12, 0.18, 0);
+                this.tone(base * 1.25, 'triangle', 0.18, 0.18, 0.08);
+            }
+
+            wrong() {
+                this.tone(190, 'sawtooth', 0.16, 0.14, 0);
+                this.tone(145, 'sawtooth', 0.24, 0.14, 0.12);
+            }
+
+            victory() {
+                [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+                    this.tone(n, 'triangle', 0.25, 0.18, i * 0.11);
+                });
+            }
+        }
+
+        const sound = new SoundFX();
+
+        /**
+         * 2. CONFETTI CELEBRATION ENGINE
+         */
+        class ConfettiFX {
+            constructor() {
+                this.canvas = document.getElementById('confetti-canvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.running = false;
+                window.addEventListener('resize', () => this.resize());
+                this.resize();
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            burst(count = 55) {
+                const palette = ['#2E6F40', '#B83A2B', '#B5852A', '#5A4532', '#2B201A'];
+                for (let i = 0; i < count; i++) {
+                    this.particles.push({
+                        x: this.canvas.width / 2 + (Math.random() - 0.5) * 200,
+                        y: this.canvas.height * 0.42,
+                        vx: (Math.random() - 0.5) * 14,
+                        vy: (Math.random() - 1.15) * 14,
+                        size: Math.random() * 7 + 4,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        rot: Math.random() * 360,
+                        vRot: (Math.random() - 0.5) * 12,
+                        life: 1.0
+                    });
+                }
+                if (!this.running) {
+                    this.running = true;
+                    this.loop();
+                }
+            }
+
+            loop() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    const p = this.particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35;
+                    p.vx *= 0.98;
+                    p.rot += p.vRot;
+                    p.life -= 0.015;
+
+                    if (p.life <= 0) {
+                        this.particles.splice(i, 1);
+                        continue;
+                    }
+
+                    this.ctx.save();
+                    this.ctx.translate(p.x, p.y);
+                    this.ctx.rotate((p.rot * Math.PI) / 180);
+                    this.ctx.globalAlpha = Math.max(0, p.life);
+                    this.ctx.fillStyle = p.color;
+                    this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    this.ctx.restore();
+                }
+
+                if (this.particles.length > 0) {
+                    requestAnimationFrame(() => this.loop());
+                } else {
+                    this.running = false;
+                }
+            }
+        }
+
+        const confetti = new ConfettiFX();
+
+        /**
+         * 4. TIME ATTACK & STREAK CHALLENGE ENGINE
+         */
+        class TimeAttackGame {
+            constructor() {
+                this.selectedDeckId = 'all-units';
+                this.isCustomActive = false;
+                this.customItems = [];
+                this.timerInterval = null;
+
+                // Gameplay State
+                this.queue = [];
+                this.allPool = [];
+                this.index = 0;
+                this.score = 0;
+                this.streak = 0;
+                this.bestStreak = 0;
+                this.correctCount = 0;
+                this.answeredCount = 0;
+                this.missedList = [];
+                this.timeLeft = 60;
+                this.initialTime = 60;
+                this.locked = false;
+
+                this.renderDeckCards();
+                this.populateSubtopics();
+                this.bindEvents();
+            }
+
+            /* --- HELPERS & UI --- */
+            showToast(message) {
+                const box = document.getElementById('toast-box');
+                document.getElementById('toast-message').textContent = message;
+                box.classList.remove('translate-y-24', 'opacity-0');
+                setTimeout(() => {
+                    box.classList.add('translate-y-24', 'opacity-0');
+                }, 3200);
+            }
+
+            escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            shuffle(arr) {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            switchView(viewId) {
+                clearInterval(this.timerInterval);
+                ['view-setup', 'view-play', 'view-summary'].forEach(id => {
+                    document.getElementById(id).classList.add('hidden');
+                });
+                document.getElementById(viewId).classList.remove('hidden');
+
+                const changeBtn = document.getElementById('btn-change-topic');
+                if (viewId === 'view-setup') {
+                    changeBtn.classList.add('hidden');
+                } else {
+                    changeBtn.classList.remove('hidden');
+                }
+            }
+
+            showSetup() {
+                this.switchView('view-setup');
+            }
+
+            /* --- SETUP & DECK SELECTION --- */
+            getAllDecksList() {
+                const combinedItems = REVISION_DECKS.flatMap(d =>
+                    d.items.map(item => ({
+                        ...item,
+                        unitTitle: d.title,
+                        topicKey: `${d.id}::${item.topic || 'General'}`
+                    }))
+                );
+                const allUnitsDeck = {
+                    id: 'all-units',
+                    title: 'All Units Mixed',
+                    subtitle: 'Random mix across Germany, Conflict, Health & Elizabeth',
+                    badge: `${combinedItems.length} Cards`,
+                    badgeClass: 'bg-[#2B201A] text-[#FAF7F2]',
+                    items: combinedItems
+                };
+                return [allUnitsDeck, ...REVISION_DECKS];
+            }
+
+            renderDeckCards() {
+                const grid = document.getElementById('preset-decks-grid');
+                const decks = this.getAllDecksList();
+                grid.innerHTML = decks.map(deck => {
+                    const active = !this.isCustomActive && this.selectedDeckId === deck.id;
+                    return `
+                        <div onclick="game.selectDeck('${deck.id}')"
+                             class="cursor-pointer rounded-2xl p-4 border-2 transition-all flex flex-col justify-between ${
+                                 active
+                                     ? 'bg-[#E6F0E8]/60 border-[#2E6F40] shadow-sm'
+                                     : 'bg-[#F5F2EB] border-[#D8CEBC] hover:border-[#5A4532]'
+                             }">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider ${deck.badgeClass}">
+                                        ${deck.badge}
+                                    </span>
+                                </div>
+                                <h4 class="font-extrabold text-base sm:text-lg text-[#2B201A] leading-tight mt-1.5">
+                                    ${deck.title}
+                                </h4>
+                                <p class="text-xs text-[#5A4532] mt-1">${deck.subtitle}</p>
+                            </div>
+                            <div class="mt-3.5 pt-2 border-t border-[#D8CEBC] text-xs font-bold ${active ? 'text-[#2E6F40]' : 'text-[#5A4532]/70'}">
+                                ${active ? '✓ Selected Deck' : 'Click to select'}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            selectDeck(deckId) {
+                sound.tone(480, 'sine', 0.06, 0.1);
+                this.isCustomActive = false;
+                this.selectedDeckId = deckId;
+                document.getElementById('select-sprint-size').value = '25';
+                this.renderDeckCards();
+                this.populateSubtopics();
+            }
+
+            toggleCustomPanel() {
+                const panel = document.getElementById('custom-deck-panel');
+                panel.classList.toggle('hidden');
+            }
+
+            bindEvents() {
+                const textarea = document.getElementById('custom-deck-textarea');
+                textarea.addEventListener('input', () => {
+                    const parsed = this.parseCustomLines(textarea.value);
+                    document.getElementById('custom-deck-status').textContent = `${parsed.length} valid pairs detected`;
+                });
+
+                // Keyboard shortcuts 1-4 during gameplay
+                window.addEventListener('keydown', (e) => {
+                    if (document.getElementById('view-play').classList.contains('hidden')) return;
+                    if (['1', '2', '3', '4'].includes(e.key)) {
+                        const idx = parseInt(e.key, 10) - 1;
+                        const btns = document.querySelectorAll('.ta-choice-btn');
+                        if (btns[idx]) btns[idx].click();
+                    }
+                });
+            }
+
+            parseCustomLines(raw) {
+                const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+                const pairs = [];
+                for (const line of lines) {
+                    let parts = null;
+                    if (line.includes(':')) {
+                        const idx = line.indexOf(':');
+                        parts = [line.slice(0, idx), line.slice(idx + 1)];
+                    } else if (line.includes('\t')) {
+                        parts = line.split('\t');
+                    } else if (line.includes(' - ')) {
+                        const idx = line.indexOf(' - ');
+                        parts = [line.slice(0, idx), line.slice(idx + 3)];
+                    }
+
+                    if (parts && parts[0].trim() && parts[1].trim()) {
+                        pairs.push({
+                            topic: 'Custom Deck',
+                            q: parts[0].trim(),
+                            a: parts[1].trim()
+                        });
+                    }
+                }
+                return pairs;
+            }
+
+            loadSampleCustom() {
+                const sample = [
+                    "Treaty of Versailles : Peace treaty signed 28 June 1919 imposing harsh terms on Germany",
+                    "Article 48 : Clause allowing the Weimar President to rule by emergency decree",
+                    "Hyperinflation : Rapid collapse in currency value in Germany during 1923",
+                    "Dawes Plan : 1924 agreement reorganising reparations and providing US loans to Germany",
+                    "Enabling Act : March 1933 law allowing Hitler to pass laws without the Reichstag",
+                    "Night of the Long Knives : June 1934 purge of Ernst Röhm and SA leadership by the SS"
+                ].join('\n');
+                const textarea = document.getElementById('custom-deck-textarea');
+                textarea.value = sample;
+                textarea.dispatchEvent(new Event('input'));
+                sound.tone(540, 'triangle', 0.08, 0.12);
+            }
+
+            useCustomDeck() {
+                const raw = document.getElementById('custom-deck-textarea').value;
+                const parsed = this.parseCustomLines(raw);
+                if (parsed.length < 4) {
+                    this.showToast('Enter at least 4 valid Term : Definition pairs to activate your custom deck.');
+                    return;
+                }
+                this.customItems = parsed;
+                this.isCustomActive = true;
+                this.renderDeckCards();
+                this.populateSubtopics();
+                sound.correct(1);
+                this.showToast(`Custom deck activated with ${parsed.length} cards!`);
+            }
+
+            getActiveDeckItems() {
+                if (this.isCustomActive) return [...this.customItems];
+                const deck = this.getAllDecksList().find(d => d.id === this.selectedDeckId);
+                return deck ? [...deck.items] : [];
+            }
+
+            populateSubtopics() {
+                const items = this.getActiveDeckItems();
+                const select = document.getElementById('select-subtopic');
+
+                if (!this.isCustomActive && this.selectedDeckId === 'all-units') {
+                    // Group all sub-topics cleanly by Unit (Germany, Conflict, Health, Elizabeth)
+                    const groupsHtml = REVISION_DECKS.map(deck => {
+                        const unitTopics = [...new Set(deck.items.map(i => i.topic).filter(Boolean))];
+                        const opts = unitTopics.map(t => {
+                            const c = deck.items.filter(i => i.topic === t).length;
+                            const val = `${deck.id}::${t}`;
+                            return `<option value="${this.escapeHtml(val)}">${this.escapeHtml(deck.title.split(' ')[0])} — ${this.escapeHtml(t)} (${c})</option>`;
+                        }).join('');
+                        return `<optgroup label="${this.escapeHtml(deck.title)}">${opts}</optgroup>`;
+                    }).join('');
+
+                    select.innerHTML = `<option value="ALL">🎲 Random Selection — All Units Mixed (${items.length} cards)</option>` + groupsHtml;
+                    return;
+                }
+
+                const topics = [...new Set(items.map(i => i.topic).filter(Boolean))];
+                select.innerHTML = `<option value="ALL">🎲 All Topics — Random Mix (${items.length} cards)</option>` +
+                    topics.map(t => {
+                        const c = items.filter(i => i.topic === t).length;
+                        return `<option value="${this.escapeHtml(t)}">${this.escapeHtml(t)} (${c})</option>`;
+                    }).join('');
+            }
+
+            pickRandomSubtopic() {
+                const select = document.getElementById('select-subtopic');
+                const validOptions = Array.from(select.options).filter(opt => opt.value !== 'ALL');
+                if (validOptions.length === 0) return;
+
+                // Pick a different random sub-topic than currently selected if possible
+                const candidates = validOptions.filter(opt => opt.value !== select.value);
+                const pool = candidates.length > 0 ? candidates : validOptions;
+                const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+                select.value = chosen.value;
+                this.onSubtopicChange();
+                sound.tone(580, 'triangle', 0.08, 0.12);
+                this.showToast(`Randomly selected: ${chosen.textContent}`);
+            }
+
+            onSubtopicChange() {
+                const sub = document.getElementById('select-subtopic').value;
+                const sprintSel = document.getElementById('select-sprint-size');
+                if (sub !== 'ALL') {
+                    sprintSel.value = 'ALL';
+                }
+            }
+
+            /* --- ROUND START & GAMEPLAY --- */
+            startRound() {
+                const allItems = this.getActiveDeckItems();
+                if (allItems.length < 4) {
+                    this.showToast('At least 4 cards are needed to generate multiple-choice questions.');
+                    return;
+                }
+
+                const chosenSubtopic = document.getElementById('select-subtopic').value;
+                const sprintSize = document.getElementById('select-sprint-size').value;
+                const timerSeconds = parseInt(document.getElementById('select-timer').value, 10);
+
+                let filtered = chosenSubtopic === 'ALL'
+                    ? allItems
+                    : allItems.filter(i => (i.topicKey || i.topic) === chosenSubtopic);
+
+                if (filtered.length === 0) filtered = allItems;
+
+                let shuffled = this.shuffle(filtered);
+                if (sprintSize !== 'ALL') {
+                    shuffled = shuffled.slice(0, parseInt(sprintSize, 10));
+                }
+
+                sound.init();
+                sound.tone(587.33, 'triangle', 0.12, 0.15);
+
+                this.allPool = allItems;
+                this.queue = shuffled;
+                this.index = 0;
+                this.score = 0;
+                this.streak = 0;
+                this.bestStreak = 0;
+                this.correctCount = 0;
+                this.answeredCount = 0;
+                this.missedList = [];
+                this.initialTime = timerSeconds;
+                this.timeLeft = timerSeconds;
+                this.locked = false;
+
+                document.getElementById('hud-q-total').textContent = this.queue.length;
+                this.switchView('view-play');
+                this.updateHUD();
+                this.renderQuestion();
+
+                if (this.initialTime > 0) {
+                    this.timerInterval = setInterval(() => {
+                        this.timeLeft--;
+                        this.updateTimerDisplay();
+                        if (this.timeLeft <= 0) {
+                            clearInterval(this.timerInterval);
+                            this.endRound('Time Up!');
+                        }
+                    }, 1000);
+                } else {
+                    document.getElementById('hud-timer-badge').textContent = '∞';
+                    document.getElementById('hud-time-bar').style.width = '100%';
+                }
+            }
+
+            getMultiplier() {
+                if (this.streak >= 6) return 4;
+                if (this.streak >= 4) return 3;
+                if (this.streak >= 2) return 2;
+                return 1;
+            }
+
+            updateTimerDisplay() {
+                const badge = document.getElementById('hud-timer-badge');
+                const bar = document.getElementById('hud-time-bar');
+                const safeTime = Math.max(0, this.timeLeft);
+                badge.textContent = `${safeTime}s`;
+
+                const pct = Math.min(100, Math.round((safeTime / this.initialTime) * 100));
+                bar.style.width = `${pct}%`;
+
+                if (safeTime <= 10) {
+                    badge.className = 'px-3.5 py-1.5 rounded-xl bg-[#F8E8E6] border border-[#B83A2B] text-[#B83A2B] font-black text-lg sm:text-xl tabular-nums transition-colors';
+                    bar.className = 'h-full bg-[#B83A2B] transition-all duration-300';
+                } else if (safeTime <= 20) {
+                    badge.className = 'px-3.5 py-1.5 rounded-xl bg-[#F7EFE0] border border-[#B5852A] text-[#B5852A] font-black text-lg sm:text-xl tabular-nums transition-colors';
+                    bar.className = 'h-full bg-[#B5852A] transition-all duration-300';
+                } else {
+                    badge.className = 'px-3.5 py-1.5 rounded-xl bg-[#E6F0E8] border border-[#2E6F40]/40 text-[#2E6F40] font-black text-lg sm:text-xl tabular-nums transition-colors';
+                    bar.className = 'h-full bg-[#2E6F40] transition-all duration-300';
+                }
+            }
+
+            updateHUD() {
+                document.getElementById('hud-score').textContent = this.score.toLocaleString();
+                document.getElementById('hud-streak').textContent = this.streak;
+                document.getElementById('hud-multiplier').textContent = `${this.getMultiplier()}x`;
+                document.getElementById('hud-q-current').textContent = Math.min(this.index + 1, this.queue.length);
+
+                const streakPill = document.getElementById('hud-streak-pill');
+                if (this.streak >= 2) {
+                    streakPill.classList.add('streak-active', 'border-[#B5852A]', 'bg-[#F7EFE0]');
+                } else {
+                    streakPill.classList.remove('streak-active', 'border-[#B5852A]', 'bg-[#F7EFE0]');
+                }
+
+                if (this.initialTime > 0) {
+                    this.updateTimerDisplay();
+                }
+            }
+
+            renderQuestion() {
+                if (this.index >= this.queue.length) {
+                    clearInterval(this.timerInterval);
+                    if (this.initialTime > 0 && this.timeLeft > 0) {
+                        this.score += this.timeLeft * 10;
+                    }
+                    this.endRound('Sprint Complete!');
+                    return;
+                }
+
+                this.locked = false;
+                const current = this.queue[this.index];
+                const distractors = this.shuffle(this.allPool.filter(i => i.a !== current.a))
+                    .slice(0, 3)
+                    .map(i => i.a);
+                const choices = this.shuffle([current.a, ...distractors]);
+
+                document.getElementById('card-subtopic-tag').textContent = current.unitTitle
+                    ? `${current.unitTitle} • ${current.topic}`
+                    : (current.topic || 'GCSE History');
+                document.getElementById('card-question-text').textContent = current.q;
+
+                const banner = document.getElementById('card-feedback-banner');
+                banner.classList.add('opacity-0');
+
+                const grid = document.getElementById('card-options-grid');
+                const labels = ['1', '2', '3', '4'];
+                grid.innerHTML = choices.map((choice, i) => `
+                    <button onclick="game.submitAnswer(${i})"
+                            data-answer="${this.escapeHtml(choice)}"
+                            class="ta-choice-btn btn-tactile text-left p-4 rounded-2xl bg-[#F5F2EB] hover:bg-[#EFE9DD] border-2 border-[#D8CEBC] hover:border-[#2E6F40] flex items-start gap-3 transition">
+                        <span class="w-7 h-7 rounded-lg bg-[#FAF7F2] border border-[#D8CEBC] text-[#2E6F40] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            ${labels[i]}
+                        </span>
+                        <span class="text-sm sm:text-base font-semibold text-[#2B201A] leading-snug">
+                            ${this.escapeHtml(choice)}
+                        </span>
+                    </button>
+                `).join('');
+            }
+
+            submitAnswer(choiceIdx) {
+                if (this.locked) return;
+                this.locked = true;
+
+                const current = this.queue[this.index];
+                const buttons = document.querySelectorAll('.ta-choice-btn');
+                const selectedBtn = buttons[choiceIdx];
+                const chosenText = selectedBtn.getAttribute('data-answer');
+                const isCorrect = chosenText === current.a;
+
+                this.answeredCount++;
+                const banner = document.getElementById('card-feedback-banner');
+
+                if (isCorrect) {
+                    this.correctCount++;
+                    this.streak++;
+                    if (this.streak > this.bestStreak) this.bestStreak = this.streak;
+
+                    const mult = this.getMultiplier();
+                    const earned = 100 * mult;
+                    this.score += earned;
+
+                    if (this.initialTime > 0 && this.streak % 3 === 0) {
+                        this.timeLeft += 3;
+                        banner.textContent = `+${earned} PTS • +3s TIME BONUS!`;
+                        confetti.burst(35);
+                    } else {
+                        banner.textContent = `+${earned} PTS (${mult}x)`;
+                    }
+
+                    banner.className = 'text-xs font-black uppercase tracking-wider text-[#2E6F40] opacity-100 transition-opacity';
+                    selectedBtn.classList.remove('bg-[#F5F2EB]', 'border-[#D8CEBC]');
+                    selectedBtn.classList.add('bg-[#E6F0E8]', 'border-[#2E6F40]');
+                    sound.correct(this.streak);
+                } else {
+                    this.streak = 0;
+                    if (!this.missedList.some(m => m.q === current.q)) {
+                        this.missedList.push({
+                            topic: current.topic,
+                            q: current.q,
+                            a: current.a,
+                            userChoice: chosenText
+                        });
+                    }
+
+                    banner.textContent = 'MISSED — STREAK RESET';
+                    banner.className = 'text-xs font-black uppercase tracking-wider text-[#B83A2B] opacity-100 transition-opacity';
+                    selectedBtn.classList.remove('bg-[#F5F2EB]', 'border-[#D8CEBC]');
+                    selectedBtn.classList.add('bg-[#F8E8E6]', 'border-[#B83A2B]', 'animate-shake');
+
+                    buttons.forEach(btn => {
+                        if (btn.getAttribute('data-answer') === current.a) {
+                            btn.classList.remove('bg-[#F5F2EB]', 'border-[#D8CEBC]');
+                            btn.classList.add('bg-[#E6F0E8]', 'border-[#2E6F40]');
+                        }
+                    });
+                    sound.wrong();
+                }
+
+                this.updateHUD();
+
+                setTimeout(() => {
+                    this.index++;
+                    this.updateHUD();
+                    this.renderQuestion();
+                }, isCorrect ? 600 : 1450);
+            }
+
+            /* --- SUMMARY & MISSED REVIEW --- */
+            endRound(headline) {
+                clearInterval(this.timerInterval);
+                this.switchView('view-summary');
+                sound.victory();
+                confetti.burst(80);
+
+                document.getElementById('sum-headline').textContent = headline;
+                document.getElementById('sum-score').textContent = this.score.toLocaleString();
+
+                const accuracy = this.answeredCount > 0
+                    ? Math.round((this.correctCount / this.answeredCount) * 100)
+                    : 100;
+                document.getElementById('sum-accuracy').textContent = `${accuracy}%`;
+                document.getElementById('sum-streak').textContent = this.bestStreak;
+                document.getElementById('sum-answered').textContent = `${this.correctCount}/${this.answeredCount}`;
+
+                const badge = document.getElementById('sum-missed-badge');
+                const list = document.getElementById('sum-missed-list');
+
+                if (this.missedList.length === 0) {
+                    badge.textContent = '0 missed — Flawless!';
+                    badge.className = 'px-2.5 py-1 rounded-lg bg-[#E6F0E8] border border-[#2E6F40]/30 text-[#2E6F40] text-xs font-extrabold';
+                    list.innerHTML = `
+                        <div class="p-5 rounded-2xl bg-[#E6F0E8] border border-[#2E6F40]/30 text-center text-[#2E6F40] text-sm font-bold">
+                            🌟 Outstanding! Every question answered in this round was correct.
+                        </div>
+                    `;
+                } else {
+                    badge.textContent = `${this.missedList.length} to review`;
+                    badge.className = 'px-2.5 py-1 rounded-lg bg-[#F8E8E6] border border-[#B83A2B]/30 text-[#B83A2B] text-xs font-extrabold';
+                    list.innerHTML = this.missedList.map(item => `
+                        <div class="p-4 rounded-2xl bg-[#F5F2EB] border border-[#D8CEBC] space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A4532]">
+                                    ${this.escapeHtml(item.topic || 'Revision Card')}
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base font-extrabold text-[#2B201A]">
+                                ${this.escapeHtml(item.q)}
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                                <div class="bg-[#F8E8E6] border border-[#B83A2B]/30 px-3 py-2 rounded-xl">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#B83A2B] block">Your Answer</span>
+                                    <p class="text-xs font-semibold text-[#2B201A] mt-0.5">${this.escapeHtml(item.userChoice)}</p>
+                                </div>
+                                <div class="bg-[#E6F0E8] border border-[#2E6F40]/30 px-3 py-2 rounded-xl">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#2E6F40] block">Correct Answer</span>
+                                    <p class="text-xs font-semibold text-[#2B201A] mt-0.5">${this.escapeHtml(item.a)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        let game;
+        window.onload = function () {
+            game = new TimeAttackGame();
+        };
+    </script>
+</body>
+</html>
